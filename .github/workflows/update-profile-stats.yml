@@ -1,9 +1,9 @@
 name: Refresh GitHub profile statistics
-# Pinned to reviewed action commits; README image URLs are cache-busted on each run.
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    # Run once every hour, using India Standard Time.
+    - cron: "0 * * * *"
       timezone: "Asia/Kolkata"
   workflow_dispatch:
   push:
@@ -11,6 +11,7 @@ on:
       - main
     paths:
       - ".github/workflows/update-profile-stats.yml"
+      - ".github/scripts/update-profile-stats.mjs"
 
 permissions:
   contents: write
@@ -28,6 +29,8 @@ jobs:
     steps:
       - name: Check out profile repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.0.2
+        with:
+          fetch-depth: 0
 
       - name: Prepare output directory
         run: mkdir -p profile
@@ -52,19 +55,51 @@ jobs:
           core_version: 2.3.1
           fail_on_error: true
 
+      - name: Validate generated cards
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for card in profile/stats.svg profile/top-langs.svg; do
+            if [[ ! -s "$card" ]]; then
+              echo "::error file=$card::The generated card is missing or empty."
+              exit 1
+            fi
+
+            if ! grep -qi '<svg\b' "$card"; then
+              echo "::error file=$card::The generated file is not a valid SVG document."
+              exit 1
+            fi
+
+            if grep -Eqi 'something went wrong|error fetching|api rate limit' "$card"; then
+              echo "::error file=$card::The generated card contains an error response."
+              exit 1
+            fi
+          done
+
+          echo "Both profile cards are present and contain SVG output."
+
       - name: Update README image cache-buster
         run: node .github/scripts/update-profile-stats.mjs
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+
+      - name: Verify changes
+        run: git diff --check
 
       - name: Commit refreshed cards
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add README.md profile/stats.svg profile/top-langs.svg
           if git diff --cached --quiet; then
-            echo "No generated changes to publish."
+            echo "Generated cards and README are already up to date."
             exit 0
           fi
+
           git commit -m "chore: refresh GitHub profile statistics"
-          git push
+          git push origin "HEAD:main"
