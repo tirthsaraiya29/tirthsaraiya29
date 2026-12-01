@@ -35,7 +35,7 @@ I enjoy working across the stack: from native operating-system APIs and networki
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/tirthsaraiya29/Tether">Tether</a></h3>
-      <p>A local-first trust and device-control platform connecting Android with Windows and Linux. Explores device-backed authentication, native login integrations, secure communication, and remote workstation control.</p>
+      <p>A local-first trust and device-control platform connecting Android with Windows and Linux. Explores device-backed authentication, native login integrations, secure communication, and remote workstation control. The project has undergone repeated security reviews, including AI-assisted audits, with identified findings investigated and addressed.</p>
       <sub><strong>C# · Kotlin · C/C++ · .NET · Linux · Windows · Android</strong></sub>
     </td>
     <td width="50%" valign="top">
