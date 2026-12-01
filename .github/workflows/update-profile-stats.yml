@@ -103,4 +103,24 @@ jobs:
           fi
 
           git commit -m "chore: refresh GitHub profile statistics"
-          git push origin "HEAD:main"
+
+          # A human or another workflow may update main while cards are being
+          # generated. Rebase the generated commit onto the newest main and
+          # retry a normal fast-forward push; never force-push profile data.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+
+            if git push origin "HEAD:main"; then
+              echo "Published refreshed profile cards on attempt $attempt."
+              exit 0
+            fi
+
+            if [[ "$attempt" -lt 3 ]]; then
+              echo "main moved during publication; retrying against its latest tip."
+              sleep "$((attempt * 2))"
+            fi
+          done
+
+          echo "::error::Could not publish profile cards after 3 attempts."
+          exit 1
