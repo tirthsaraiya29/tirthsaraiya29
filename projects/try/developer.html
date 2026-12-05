@@ -1,1 +1,144 @@
-<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>ZIP Upload Service Developer Documentation — Tirth Saraiya</title><meta name="description" content="Technical notes for an archived static ZIP upload prototype."><meta name="author" content="Tirth Saraiya"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="canonical" href="https://tirthsaraiya.vercel.app/projects/try/developer"><meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Tirth Saraiya"><meta property="og:title" content="ZIP Upload Service Developer Documentation — Tirth Saraiya"><meta property="og:description" content="Technical notes for an archived static ZIP upload prototype."><meta property="og:url" content="https://tirthsaraiya.vercel.app/projects/try/developer"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="/site.js"></script><link rel="stylesheet" href="/site.css"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="ZIP Upload Service Developer Documentation — Tirth Saraiya"><meta name="twitter:description" content="Technical notes for an archived static ZIP upload prototype."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tirthsaraiya.vercel.app/#person","name":"Tirth Saraiya","alternateName":"tirthsaraiya29","url":"https://tirthsaraiya.vercel.app/about","description":"Student software developer based in India, building systems software, security-focused applications, local-first AI tools and native Android, desktop and web projects.","identifier":"tirthsaraiya29","homeLocation":{"@type":"Place","name":"India"},"address":{"@type":"PostalAddress","addressCountry":"IN"},"sameAs":["https://github.com/tirthsaraiya29","https://www.instagram.com/tirth_saraiya"],"knowsAbout":["Systems programming","Windows development","Linux","C++","C#",".NET","Rust","Kotlin","Android development","Cybersecurity","Endpoint security","Network protocols","Local-first software","Artificial intelligence","Machine learning inference","Developer tools","TypeScript","React"]},{"@type":"WebSite","@id":"https://tirthsaraiya.vercel.app/#website","url":"https://tirthsaraiya.vercel.app/","name":"Tirth Saraiya","inLanguage":"en-IN","publisher":{"@id":"https://tirthsaraiya.vercel.app/#person"}},{"@type":"SoftwareSourceCode","@id":"https://tirthsaraiya.vercel.app/projects/try#software","name":"ZIP Upload Service","description":"Technical notes for an archived static ZIP upload prototype.","url":"https://tirthsaraiya.vercel.app/projects/try","codeRepository":"https://github.com/tirthsaraiya29/try","programmingLanguage":["HTML","CSS"],"author":{"@id":"https://tirthsaraiya.vercel.app/#person"}},{"@type":"TechArticle","@id":"https://tirthsaraiya.vercel.app/projects/try/developer#webpage","url":"https://tirthsaraiya.vercel.app/projects/try/developer","name":"ZIP Upload Service Developer Documentation — Tirth Saraiya","description":"Technical notes for an archived static ZIP upload prototype.","dateModified":"2026-11-25","isPartOf":{"@id":"https://tirthsaraiya.vercel.app/#website"},"about":{"@id":"https://tirthsaraiya.vercel.app/projects/try#software"},"inLanguage":"en-IN","headline":"ZIP Upload Service developer documentation","author":{"@id":"https://tirthsaraiya.vercel.app/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tirthsaraiya.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://tirthsaraiya.vercel.app/projects"},{"@type":"ListItem","position":3,"name":"ZIP Upload Service","item":"https://tirthsaraiya.vercel.app/projects/try"},{"@type":"ListItem","position":4,"name":"Developer documentation","item":"https://tirthsaraiya.vercel.app/projects/try/developer"}]}]}</script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark"></span><span><span class="brand-name">Tirth Saraiya</span><span class="brand-note">Engineering, notes & experiments</span></span></a><nav class="nav" data-site-nav data-open="false" aria-label="Main navigation"><a href="/" data-nav-link>Home</a><a href="/projects" data-nav-link>Projects</a><a href="/journal" data-nav-link>Journal</a><a href="/about" data-nav-link>About</a><a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav><div class="header-tools"><button class="theme-toggle" data-theme-toggle aria-label="Change colour theme">◐</button><button class="menu-toggle" data-menu-toggle aria-label="Open navigation" aria-expanded="false">☰</button></div></div></header><main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects">Projects</a><span>/</span><a href="/projects/try">ZIP Upload Service</a><span>/</span><span>Developer</span></div><p class="eyebrow">Engineering notes · ZIP Upload Service</p><h1>Under the <em>hood.</em></h1><p class="lead">A technical reading of the small static prototype and the implementation boundaries that are not present.</p></div></section><section class="section"><div class="wrap doc-layout"><aside class="doc-nav"><a href="#architecture">Architecture</a><a href="#components">Components</a><a href="#interfaces">Interfaces</a><a href="#security">Security</a><a href="#build">Build</a></aside><div class="doc-content"><section id="architecture"><h2>01. Architecture</h2><p>The inspected repository tree contains one tracked file: index.html. There is no server implementation in the inspected tree.</p></section><section id="components"><h2>02. Components</h2><ul><li>index.html: static page titled ZIP Upload Service.</li><li>Inline CSS styles a centered explanatory panel.</li><li>The upload URL is a placeholder, not an endpoint contract.</li></ul></section><section id="interfaces"><h2>03. Interfaces</h2><p>The page displays an example endpoint path; the actual service host is represented by a placeholder. No backend route, authentication contract or upload protocol is provided in this repository.</p></section><section id="security"><h2>04. Security considerations</h2><p>A real upload service would need authentication, size limits, archive validation, malware handling, safe extraction rules, storage controls and rate limiting. None of these controls is claimed by this static prototype.</p></section><section id="build"><h2>05. Build</h2><p>No build pipeline is required for the single static HTML document. The project is archived and should be read as an early experiment, not a functioning upload service.</p></section></div></div></section></main><footer class="site-footer"><div class="wrap footer-inner"><div><div class="footer-brand">Tirth Saraiya</div><div class="small-note">Built with curiosity, documented with care.</div></div><div class="footer-meta">© <span data-year>2026</span> Tirth Saraiya<br><a href="https://github.com/tirthsaraiya29">GitHub</a> · <a href="/projects">Selected work</a> · <a href="/about">About</a></div></div></footer></body></html>
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ZIP Upload Service: Developer Notes &amp; Technical Scope — Tirth Saraiya</title>
+<meta name="description" content="Developer documentation for an archived ZIP upload service prototype: repository contents, intended browser-to-service workflow, implementation boundaries, security requirements and what is not implemented.">
+<meta name="author" content="Tirth Saraiya">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://tirthsaraiya.vercel.app/projects/try/developer">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Tirth Saraiya">
+<meta property="og:title" content="ZIP Upload Service: Developer Notes &amp; Technical Scope">
+<meta property="og:description" content="A source-grounded technical record of an archived static ZIP upload prototype, including its intended workflow and unimplemented backend boundaries.">
+<meta property="og:url" content="https://tirthsaraiya.vercel.app/projects/try/developer">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZIP Upload Service: Developer Notes &amp; Technical Scope">
+<meta name="twitter:description" content="Repository scope, intended workflow, implementation boundaries and security considerations for an archived static prototype.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/site.js"></script>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://tirthsaraiya.vercel.app/#person",
+      "name": "Tirth Saraiya",
+      "alternateName": "tirthsaraiya29",
+      "url": "https://tirthsaraiya.vercel.app/about",
+      "sameAs": ["https://github.com/tirthsaraiya29"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tirthsaraiya.vercel.app/#website",
+      "url": "https://tirthsaraiya.vercel.app/",
+      "name": "Tirth Saraiya",
+      "inLanguage": "en-IN",
+      "publisher": {"@id": "https://tirthsaraiya.vercel.app/#person"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://tirthsaraiya.vercel.app/projects/try#software",
+      "name": "ZIP Upload Service prototype",
+      "description": "An archived static HTML prototype describing a ZIP upload handoff. The inspected repository snapshot contains no server-side upload implementation.",
+      "url": "https://tirthsaraiya.vercel.app/projects/try",
+      "codeRepository": "https://github.com/tirthsaraiya29/try",
+      "programmingLanguage": ["HTML", "CSS"],
+      "author": {"@id": "https://tirthsaraiya.vercel.app/#person"}
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tirthsaraiya.vercel.app/projects/try/developer#article",
+      "url": "https://tirthsaraiya.vercel.app/projects/try/developer",
+      "headline": "ZIP Upload Service: Developer Notes and Technical Scope",
+      "name": "ZIP Upload Service: Developer Notes and Technical Scope",
+      "description": "A source-grounded technical record of the archived static prototype, its intended workflow, repository boundaries and security requirements for any future implementation.",
+      "dateModified": "2026-12-06",
+      "isPartOf": {"@id": "https://tirthsaraiya.vercel.app/#website"},
+      "about": {"@id": "https://tirthsaraiya.vercel.app/projects/try#software"},
+      "author": {"@id": "https://tirthsaraiya.vercel.app/#person"},
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tirthsaraiya.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tirthsaraiya.vercel.app/projects"},
+        {"@type": "ListItem", "position": 3, "name": "ZIP Upload Service", "item": "https://tirthsaraiya.vercel.app/projects/try"},
+        {"@type": "ListItem", "position": 4, "name": "Developer notes", "item": "https://tirthsaraiya.vercel.app/projects/try/developer"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="Tirth Saraiya home"><span class="brand-mark"></span><span><span class="brand-name">Tirth Saraiya</span><span class="brand-note">Engineering, notes &amp; experiments</span></span></a>
+<nav class="nav" data-site-nav data-open="false" aria-label="Main navigation">
+<a href="/" data-nav-link>Home</a><a href="/projects" data-nav-link>Projects</a><a href="/journal" data-nav-link>Journal</a><a href="/about" data-nav-link>About</a><a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</nav>
+<div class="header-tools"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Change colour theme">◐</button><button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects">Projects</a><span>/</span><a href="/projects/try">ZIP Upload Service</a><span>/</span><span>Developer notes</span></div>
+<p class="eyebrow">Engineering notes · Archived web experiment</p>
+<h1>ZIP Upload Service: <em>developer notes.</em></h1>
+<p class="lead">A source-grounded technical record of a small browser-facing ZIP upload prototype: what the repository contains, what workflow it describes, and where the implementation stops.</p>
+<div class="actions"><a class="button quiet" href="/projects/try">Project overview</a><a class="button quiet" href="https://github.com/tirthsaraiya29/try" target="_blank" rel="noopener noreferrer">Inspect source repository ↗</a></div>
+</div></section>
+<section class="section"><div class="wrap doc-layout">
+<aside class="doc-nav" aria-label="On this page"><a href="#summary">Project summary</a><a href="#repository">Repository contents</a><a href="#workflow">Intended workflow</a><a href="#interfaces">Interface contract</a><a href="#security">Security requirements</a><a href="#operations">Operational considerations</a><a href="#status">Status and limitations</a></aside>
+<div class="doc-content">
+<section id="summary"><h2>01. Project summary</h2>
+<p>ZIP Upload Service is an archived web experiment built around a simple idea: provide a browser-facing handoff page for sending a ZIP archive to an upload endpoint. The public project page describes a Python client sending an archive to a backend service.</p>
+<p>The important distinction is that the repository snapshot inspected for this documentation contains a static HTML page only. It does not contain the backend that would receive, validate, store or process an uploaded archive. The endpoint shown in the prototype is a placeholder, not a production API.</p>
+</section>
+<section id="repository"><h2>02. Repository contents</h2>
+<p>The tracked implementation in the inspected repository snapshot is intentionally small:</p>
+<ul><li><strong><code>index.html</code></strong> — the static page titled ZIP Upload Service, including its explanatory interface.</li><li><strong>Inline CSS</strong> — presentation rules embedded in the HTML document.</li></ul>
+<p>No server source, dependency manifest, deployment configuration, automated test suite or upload-processing module is present in that snapshot. This documentation therefore describes the observable prototype rather than inferring an unseen backend architecture.</p>
+</section>
+<section id="workflow"><h2>03. Intended workflow</h2>
+<p>The concept implied by the page is a two-part flow: a client prepares a ZIP archive, then sends it to a separately hosted service. The static page communicates the handoff concept and displays an example endpoint path.</p>
+<div class="code-plate">Python client → HTTP upload request → future upload service → validation and storage</div>
+<p>Only the explanatory page and placeholder endpoint presentation are represented in the repository. The arrows after the client are a proposed system boundary, not evidence of working request handling. There is no verified response format, asynchronous job model, download link or persistence layer in the prototype.</p>
+</section>
+<section id="interfaces"><h2>04. Interface contract: not yet defined</h2>
+<p>A real client and server would need an explicit API contract before they could interoperate reliably. The prototype does not establish the HTTP method, accepted content type, multipart field name, authentication mechanism, maximum archive size, response schema, retry semantics or error codes.</p>
+<p>Those details should be documented and versioned before a backend is implemented. In particular, clients should not treat a successful TCP connection or an accepted request as proof that an archive was safely stored and made available. The service would need to return a verifiable result with a stable identifier and a clearly defined failure state.</p>
+</section>
+<section id="security"><h2>05. Security requirements for a future service</h2>
+<p>Archive upload is a security-sensitive boundary. A production implementation would need controls that are not present in this static prototype:</p>
+<ul>
+<li><strong>Authentication and authorization:</strong> authenticate callers, scope access to each upload, and avoid publicly guessable archive identifiers.</li>
+<li><strong>Resource limits:</strong> enforce request-body, compressed-size, extracted-size, file-count and processing-time limits.</li>
+<li><strong>Archive validation:</strong> reject malformed archives, path traversal entries, absolute paths, symbolic-link escapes and decompression bombs.</li>
+<li><strong>Safe storage:</strong> store uploads outside executable or public web roots, generate server-side filenames, and prevent untrusted filenames from controlling paths.</li>
+<li><strong>Content handling:</strong> treat archive contents as untrusted, avoid automatic execution, and define malware-scanning and quarantine policy where appropriate.</li>
+<li><strong>Transport and secrets:</strong> require HTTPS, protect credentials, redact tokens from logs and rotate exposed secrets.</li>
+<li><strong>Abuse controls:</strong> apply rate limits, quotas, audit events and cleanup policies for abandoned or expired uploads.</li>
+</ul>
+<p>These are engineering requirements for a possible future service, not claims that the archived prototype implements them.</p>
+</section>
+<section id="operations"><h2>06. Operational considerations</h2>
+<p>If the experiment is revived, the service should define retention and deletion behavior, storage quotas, observability and recovery procedures before accepting real user data. Logs should record operational events without retaining uploaded content or authentication secrets. Upload processing should be isolated from the public-facing web process, and failures should leave the system in a recoverable state.</p>
+<p>A useful first implementation milestone would be a narrowly scoped API specification and threat model, followed by tests for archive validation, authorization boundaries, size enforcement and cleanup. A browser interface should be added only after the service contract is stable.</p>
+</section>
+<section id="status"><h2>07. Status and limitations</h2>
+<p><strong>Status: archived static prototype.</strong> The repository snapshot contains a single HTML interface and no upload backend. The displayed endpoint is illustrative. There is no claim of a running upload API, production storage, authentication, archive scanning or deployment-ready service.</p>
+<p>This page is deliberately explicit about that boundary so the experiment can be understood without overstating its capabilities. The project overview and source repository provide the corresponding context:</p>
+<div class="actions"><a class="button primary" href="/projects/try">Read the project case study ↗</a><a class="button quiet" href="https://github.com/tirthsaraiya29/try" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></div>
+</section>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><div class="footer-brand">Tirth Saraiya</div><div class="small-note">Built with curiosity, documented with care.</div></div><div class="footer-meta">© <span data-year>2026</span> Tirth Saraiya<br><a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/projects">Selected work</a> · <a href="/about">About</a></div></div></footer>
+</body>
+</html>
