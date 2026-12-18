@@ -86,8 +86,8 @@ I enjoy working across the stack: from native operating-system APIs and networki
 
 <div align="center">
   <!-- GENERATED_STATS_CARDS:START -->
-  <img height="170" src="./profile/stats.svg?v=50244272892-1" alt="GitHub statistics" />
-  <img height="170" src="./profile/top-langs.svg?v=50244272892-1" alt="Most used languages" />
+  <img height="170" src="./profile/stats.svg?v=50313001333-1" alt="GitHub statistics" />
+  <img height="170" src="./profile/top-langs.svg?v=50313001333-1" alt="Most used languages" />
   <!-- GENERATED_STATS_CARDS:END -->
 </div>
 
