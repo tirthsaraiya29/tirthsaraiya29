@@ -1,126 +1,69 @@
-name: Refresh GitHub profile statistics
+name: Refresh GitHub profile dashboard
 
 on:
   schedule:
-    # Run once every hour, using India Standard Time.
-    - cron: "0 * * * *"
-      timezone: "Asia/Kolkata"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - ".github/workflows/update-profile-stats.yml"
-      - ".github/scripts/update-profile-stats.mjs"
+      - ".github/scripts/render-profile-dashboard.mjs"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-statistics
+  group: profile-dashboard
   cancel-in-progress: false
 
 jobs:
   refresh:
-    name: Generate and publish profile cards
+    name: Build and publish live statistics
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 10
     steps:
       - name: Check out profile repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.0.2
         with:
           ref: main
           fetch-depth: 0
-
-      - name: Prepare output directory
-        run: mkdir -p profile
-
-      - name: Generate GitHub statistics card
-        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
-        with:
-          card: stats
-          options: username=tirthsaraiya29&show_icons=true&rank_icon=github&hide_border=true&theme=transparent
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: 2.3.1
-          fail_on_error: true
-
-      - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
-        with:
-          card: top-langs
-          options: username=tirthsaraiya29&layout=compact&langs_count=8&hide_border=true&theme=transparent
-          path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: 2.3.1
-          fail_on_error: true
-
-      - name: Validate generated cards
+      - name: Generate custom SVG dashboard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/render-profile-dashboard.mjs
+      - name: Validate SVG
         shell: bash
         run: |
           set -euo pipefail
-
-          for card in profile/stats.svg profile/top-langs.svg; do
-            if [[ ! -s "$card" ]]; then
-              echo "::error file=$card::The generated card is missing or empty."
-              exit 1
-            fi
-
-            if ! grep -qi '<svg\b' "$card"; then
-              echo "::error file=$card::The generated file is not a valid SVG document."
-              exit 1
-            fi
-
-            if grep -Eqi 'something went wrong|error fetching|api rate limit' "$card"; then
-              echo "::error file=$card::The generated card contains an error response."
-              exit 1
-            fi
-          done
-
-          echo "Both profile cards are present and contain SVG output."
-
-      - name: Update README image cache-buster
-        run: node .github/scripts/update-profile-stats.mjs
-        env:
-          GITHUB_RUN_ID: ${{ github.run_id }}
-          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
-
-      - name: Verify changes
-        run: git diff --check
-
-      - name: Commit refreshed cards
+          test -s profile/dashboard.svg
+          grep -q '<svg ' profile/dashboard.svg
+          grep -q '</svg>' profile/dashboard.svg
+          if grep -Eqi 'undefined|nullNaN|NaN' profile/dashboard.svg; then
+            echo "::error::Generated SVG contains invalid output."
+            exit 1
+          fi
+          git diff --check
+      - name: Publish dashboard immediately
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add README.md profile/stats.svg profile/top-langs.svg
+          git add profile/dashboard.svg
           if git diff --cached --quiet; then
-            echo "Generated cards and README are already up to date."
+            echo "Dashboard is already current."
             exit 0
           fi
-
-          git commit -m "chore: refresh GitHub profile statistics"
-
-          # A human or another workflow may update main while cards are being
-          # generated. Rebase the generated commit onto the newest main and
-          # retry a normal fast-forward push; never force-push profile data.
+          git commit -m "chore: refresh live GitHub profile dashboard"
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main
-
-            if git push origin "HEAD:main"; then
-              echo "Published refreshed profile cards on attempt $attempt."
+            if git push origin HEAD:main; then
+              echo "Dashboard published."
               exit 0
             fi
-
-            if [[ "$attempt" -lt 3 ]]; then
-              echo "main moved during publication; retrying against its latest tip."
-              sleep "$((attempt * 2))"
-            fi
+            sleep "$((attempt * 2))"
           done
-
-          echo "::error::Could not publish profile cards after 3 attempts."
+          echo "::error::Unable to publish dashboard after three attempts."
           exit 1
