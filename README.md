@@ -82,16 +82,7 @@ I enjoy working across the stack: from native operating-system APIs and networki
   <img src="https://skillicons.dev/icons?i=linux,windows,android,dotnet,react,sqlite,cmake,qt,git,github&perline=5" alt="Linux, Windows, Android, .NET, React, SQLite, CMake, Qt, Git, GitHub" />
 </p>
 
-## GitHub at a glance
-
-<div align="center">
-  <!-- GENERATED_STATS_CARDS:START -->
-  <img height="170" src="./profile/stats.svg?v=51730002796-1" alt="GitHub statistics" />
-  <img height="170" src="./profile/top-langs.svg?v=51730002796-1" alt="Most used languages" />
-  <!-- GENERATED_STATS_CARDS:END -->
-</div>
-
----
+## GitHub activity\n\n<div align="center">\n  <a href="https://github.com/tirthsaraiya29">\n    <img src="./profile/dashboard.svg" width="100%" alt="Live GitHub engineering dashboard showing repositories, stars, forks, commits, pull requests, issues, code reviews, contribution activity and language distribution" />\n  </a>\n  <br />\n  <sub>Automatically generated from GitHub contribution and repository data. GitHub Actions regenerates and commits the SVG after each dashboard run.</sub>\n</div>\n\n---
 
 <div align="center">
   <p><strong>Curious by default. Deliberate by design. Always building.</strong></p>
