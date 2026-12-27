@@ -17,8 +17,8 @@ Tirth Saraiya is a student software developer interested in systems programming,
 
 - [Home](https://tirthsaraiya.vercel.app/): Personal introduction and current work.
 - [About Tirth Saraiya](https://tirthsaraiya.vercel.app/about): Author profile and engineering focus.
-- [Projects and contributions](https://tirthsaraiya.vercel.app/projects): Public project catalogue, upstream activity and GitHub statistics.
-- [Engineering journal](https://tirthsaraiya.vercel.app/journal): Original notes on systems, AI, reliability and product engineering.
+- [Work and contributions](https://tirthsaraiya.vercel.app/projects): Public project catalogue, upstream activity and GitHub statistics.
+- [Notes](https://tirthsaraiya.vercel.app/journal): Original notes on systems, AI, reliability and product engineering.
 
 ## Public project case studies
 
