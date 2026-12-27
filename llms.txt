@@ -19,6 +19,8 @@ Tirth Saraiya is a student software developer interested in systems programming,
 - [About Tirth Saraiya](https://tirthsaraiya.vercel.app/about): Author profile and engineering focus.
 - [Work and contributions](https://tirthsaraiya.vercel.app/projects): Public project catalogue, upstream activity and GitHub statistics.
 - [Notes](https://tirthsaraiya.vercel.app/journal): Original notes on systems, AI, reliability and product engineering.
+- [RSS feed](https://tirthsaraiya.vercel.app/rss.xml): Subscribe to engineering notes.
+- [Contact](https://tirthsaraiya.vercel.app/#contact): Internship, research collaboration and engineering enquiries.
 
 ## Public project case studies
 
@@ -28,6 +30,7 @@ Tirth Saraiya is a student software developer interested in systems programming,
 - [Whisk](https://tirthsaraiya.vercel.app/projects/whisk): Android-native knowledge workspace and developer tooling.
 - [Vantor](https://tirthsaraiya.vercel.app/projects/vantor): Windows endpoint-security engineering project.
 - [Inferra](https://tirthsaraiya.vercel.app/projects/inferra): Hardware-aware local AI model-fit estimation.
+- [Ditch dGPU](https://github.com/tirthsaraiya29/ditch-dgpu): Research into thin-laptop inference and custom CPU/Vulkan execution paths.
 - [Echo Web](https://tirthsaraiya.vercel.app/projects/echo-music-web): Browser-native music client contribution in the Echo Music monorepo.
 
 ## Technical documentation

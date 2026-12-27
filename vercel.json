@@ -88,5 +88,27 @@
     }
   ],
   "trailingSlash": false,
-  "cleanUrls": true
-}
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/notes",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    }
+  ]
+}\n

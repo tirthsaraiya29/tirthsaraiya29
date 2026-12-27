@@ -34,5 +34,22 @@
       if(href===path||(href==="/projects"&&path.indexOf("/projects/")===0)){link.setAttribute("aria-current","page");}
     });
     document.querySelectorAll("[data-year]").forEach(function(el){el.textContent=String(new Date().getFullYear());});
+    document.querySelectorAll("[data-copy-link]").forEach(function(link){
+      link.addEventListener("click",function(event){
+        event.preventDefault();
+        var id=link.getAttribute("data-copy-link");
+        var url=location.origin+location.pathname+"#"+id;
+        var done=function(){link.textContent="Copied";link.setAttribute("aria-label","Link copied");link.setAttribute("data-copied","true");};
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){link.textContent="Copy unavailable";});}
+        else{link.textContent="Copy unavailable";}
+      });
+    });
+    document.querySelectorAll("[data-copy-text]").forEach(function(button){
+      button.addEventListener("click",function(){
+        var value=button.getAttribute("data-copy-text");
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){button.textContent="Copied";button.setAttribute("data-copied","true");}).catch(function(){button.textContent="Copy unavailable";});}
+        else{button.textContent="Copy unavailable";}
+      });
+    });
   });
 })();
