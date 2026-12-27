@@ -278,3 +278,5 @@ body::before{display:none}
 .unverified-link{display:flex;align-items:center;width:min(440px,90%);margin-top:48px}.unverified-link span{height:1px;flex:1;background:var(--line)}.unverified-link i{width:13px;height:13px;border:1px solid var(--muted);border-radius:50%;background:transparent}
 @media(max-width:800px){.nav a.nav-contact{margin:4px 0}.contact-plate{grid-template-columns:1fr}.contact-aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}}
 @media(max-width:560px){.case-facts{grid-template-columns:1fr}.hero-proof .flow-track.flow-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+footer .nav-contact{display:none}
