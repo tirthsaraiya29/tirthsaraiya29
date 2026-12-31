@@ -1,14 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
-  <channel>
-    <title>Tirth Saraiya — Notes</title>
-    <link>https://tirthsarai.vercel.app/journal</link>
-    <description>Engineering notes on systems, local-first AI, reliability and product craft.</description>
-    <language>en-IN</language>
-    <item><title>A Windows service cannot own the desktop</title><link>https://tirthsarai.vercel.app/journal#windows-service-desktop</link><guid>https://tirthsarai.vercel.app/journal#windows-service-desktop</guid><description>Why privileged Windows services and interactive desktop work need separate process and session boundaries.</description></item>
-    <item><title>A model can fit on disk and fail in memory</title><link>https://tirthsarai.vercel.app/journal#model-memory-budget</link><guid>https://tirthsarai.vercel.app/journal#model-memory-budget</guid><description>Weights, KV cache, runtime overhead and memory bandwidth all shape local inference feasibility.</description></item>
-    <item><title>Keep the graph attached to the notes</title><link>https://tirthsarai.vercel.app/journal#graph-attached-to-notes</link><guid>https://tirthsarai.vercel.app/journal#graph-attached-to-notes</guid><description>Why knowledge graph views should navigate one local note-and-link store.</description></item>
-    <item><title>Don't report success before verifying it</title><link>https://tirthsarai.vercel.app/journal#verify-before-success</link><guid>https://tirthsarai.vercel.app/journal#verify-before-success</guid><description>Separate requested, accepted, running, verified and failed states.</description></item>
-    <item><title>Unfinished work is still worth documenting</title><link>https://tirthsarai.vercel.app/journal#unfinished-work</link><guid>https://tirthsarai.vercel.app/journal#unfinished-work</guid><description>How to document experiments and archived work without overstating their maturity.</description></item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Tirth Saraiya — Engineering Notes</title><link>https://tirthsaraiya.vercel.app/journal</link><description>Short notes on systems engineering, local-first software, reliability and product design.</description><language>en-IN</language>
+<item><title>A Windows service cannot own the desktop</title><link>https://tirthsaraiya.vercel.app/journal#windows-service-desktop</link><guid isPermaLink="true">https://tirthsaraiya.vercel.app/journal#windows-service-desktop</guid><description>Why privileged background work and interactive desktop work need separate process and session boundaries.</description></item>
+<item><title>A model can fit on disk and fail in memory</title><link>https://tirthsaraiya.vercel.app/journal#model-memory-budget</link><guid isPermaLink="true">https://tirthsaraiya.vercel.app/journal#model-memory-budget</guid><description>Weights, KV cache, runtime overhead, bandwidth and thermal limits all shape local inference feasibility.</description></item>
+<item><title>Keep the graph attached to the notes</title><link>https://tirthsaraiya.vercel.app/journal#graph-attached-to-notes</link><guid isPermaLink="true">https://tirthsaraiya.vercel.app/journal#graph-attached-to-notes</guid><description>Why knowledge graph views should navigate the same underlying note and link store.</description></item>
+<item><title>Don’t report success before verifying it</title><link>https://tirthsaraiya.vercel.app/journal#verify-before-success</link><guid isPermaLink="true">https://tirthsaraiya.vercel.app/journal#verify-before-success</guid><description>Separate requested, accepted, running, verified and failed action states.</description></item>
+<item><title>Unfinished work is still worth documenting</title><link>https://tirthsaraiya.vercel.app/journal#unfinished-work</link><guid isPermaLink="true">https://tirthsaraiya.vercel.app/journal#unfinished-work</guid><description>How to document experiments without overstating their maturity.</description></item></channel></rss>

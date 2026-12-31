@@ -1,103 +1,39 @@
-<div align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:0B1020,50:172554,100:0891B2&text=Tirth%20Saraiya&fontColor=FFFFFF&fontSize=58&fontAlignY=38&desc=SYSTEMS%20%7C%20SECURITY%20%7C%20LOCAL-FIRST%20AI&descAlignY=59&descSize=17&animation=fadeIn"
-    width="100%"
-    alt="Tirth Saraiya — Systems, Security, Local-first AI"
-  />
+# Tirth Saraiya
 
-  <h3>Student developer · Systems thinker · Builder</h3>
+**Student software developer · Systems · Security · Android · Local-first software**
 
-  <p>
-    <a href="https://tirthsaraiya.vercel.app/">
-      <img src="https://img.shields.io/badge/Portfolio-Visit-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
-    </a>
-  </p>
+I build software across the boundaries between devices, operating systems and the people using them. My projects range from a phone-backed workstation trust system to native Android tools and early experiments in local AI infrastructure.
 
-  <p><em>I build software that works close to the machine — and try to make the complicated parts feel simple.</em></p>
-</div>
-
----
-
-## About
-
-I'm Tirth, a student developer interested in the intersection of **systems software, security engineering, and local-first AI**.
-
-I enjoy working across the stack: from native operating-system APIs and networking to mobile applications, developer tools, and intelligent automation. Most of my projects start with a question — *could this be faster, safer, more private, or better engineered?* — and turn into an attempt to build the answer.
-
-- **Systems:** Linux, Windows, native integrations, services, IPC, and networking.
-- **Security:** authentication, cryptography, endpoint protection concepts, and secure-by-design architecture.
-- **AI & automation:** local inference, model tooling, decision systems, and developer agents.
-- **Product engineering:** Android, desktop, and web applications with an emphasis on useful details.
+**[Portfolio](https://tirthsaraiya.vercel.app) · [GitHub](https://github.com/tirthsaraiya29) · [Email](mailto:tirthsaraiya29@gmail.com)**
 
 ## Selected work
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tirthsaraiya29/Tether">Tether</a></h3>
-      <p>A local-first trust and device-control platform connecting Android with Windows and Linux. Explores device-backed authentication, native login integrations, secure communication, and remote workstation control. The project has undergone repeated security reviews, including AI-assisted audits, with identified findings investigated and addressed.</p>
-      <sub><strong>C# · Kotlin · C/C++ · .NET · Linux · Windows · Android</strong></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tirthsaraiya29/Vantor">Vantor</a></h3>
-      <p>A Windows endpoint-security project built around a native service, scanning components, anti-tamper mechanisms, protected IPC, and a dedicated desktop interface.</p>
-      <sub><strong>C++20 · Win32 · CMake · gRPC · Qt · SQLite</strong></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tirthsaraiya29/Pico">Pico</a></h3>
-      <p>A local-first voice assistant exploring non-generative decision intelligence, ranked native tool execution, adaptive voice interaction, and safety gates for sensitive actions.</p>
-      <sub><strong>Rust · Windows · Linux · Native APIs</strong></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tirthsaraiya29/Whisk">Whisk</a></h3>
-      <p>An Android knowledge workspace for developers, combining Markdown notes, a knowledge graph, on-device semantic search, hybrid RAG, local models, and an MCP client.</p>
-      <sub><strong>Kotlin · Jetpack Compose · ONNX · LiteRT · Room</strong></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tirthsaraiya29/Inferra">Inferra</a></h3>
-      <p>An AI model exploration and hardware-fit companion that helps estimate memory requirements, compare quantizations, and assess local model feasibility before downloading.</p>
-      <sub><strong>Kotlin · Android · Jetpack Compose · Hugging Face</strong></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tirthsaraiya29/Echo-Music-Web">Echo Music Web</a></h3>
-      <p>A public monorepo fork combining Echo Music's Android source with a separately engineered React/TypeScript browser client. The upstream restructuring proposal is open for review.</p>
-      <sub><strong>TypeScript · React · Vite · Hono · Web Audio · IndexedDB</strong></sub>
-    </td>
-  </tr>
-</table>
+| Project | What it is | Current status |
+| --- | --- | --- |
+| [Tether](https://github.com/tirthsaraiya29/Tether) | Android-backed trust, authentication and control workflows for Windows and Linux workstations. | **Released · v2.0.1** |
+| [Whisk](https://github.com/tirthsaraiya29/Whisk) | Android knowledge workspace for Markdown notes, connected ideas, graph views and local/cloud AI tools. | **Released · v2.0.0** |
+| [Pico](https://github.com/tirthsaraiya29/Pico) | Rust desktop assistant exploring voice interaction, intent selection and policy-controlled native actions. | **Active R&D** |
+| [Inferra](https://github.com/tirthsaraiya29/Inferra) | Native Android client for discovering and working with Hugging Face models, datasets and Spaces. | **Beta · v0.0.1-beta2** |
+| [Vantor](https://github.com/tirthsaraiya29/Vantor) | Windows user-mode endpoint-security engineering study with separated service, scanning and desktop components. | **In development** |
+| [Ditch dGPU](https://github.com/tirthsaraiya29/ditch-dgpu) | Early design for a thin-laptop-first agent environment and custom CPU/Vulkan inference engine. | **Early development** |
 
-## Technologies
+Project status is intentional: a published release, a beta, active research and an architectural experiment are not interchangeable. See the [project pages](https://tirthsaraiya.vercel.app/projects) for context and implementation notes.
 
-<p align="center">
-  <strong>Languages</strong><br />
-  <img src="https://skillicons.dev/icons?i=rust,cpp,cs,kotlin,ts,python&perline=6" alt="Rust, C++, C sharp, Kotlin, TypeScript, Python" />
-</p>
+## How I approach engineering
 
-<p align="center">
-  <strong>Platforms & tools</strong><br />
-  <img src="https://skillicons.dev/icons?i=linux,windows,android,dotnet,react,sqlite,cmake,qt,git,github&perline=5" alt="Linux, Windows, Android, .NET, React, SQLite, CMake, Qt, Git, GitHub" />
-</p>
+- **Understand the platform.** Work with operating-system APIs and lifecycle rules instead of fragile imitations.
+- **Make boundaries explicit.** Identity, permissions, process ownership, data storage and recovery should be visible in the design.
+- **Verify what happened.** A command being issued is not the same as an outcome being confirmed.
+- **Document the real state.** Distinguish shipped behaviour from planned features and exploratory work.
 
 ## GitHub activity
 
-<div align="center">
-  <a href="https://github.com/tirthsaraiya29">
-    <img
-      src="https://raw.githubusercontent.com/tirthsaraiya29/tirthsaraiya29/main/profile/dashboard.svg"
-      width="100%"
-      alt="GitHub activity dashboard: repositories, stars, forks, commits, pull requests, issues, code reviews, contribution heatmap and programming-language distribution"
-    />
-  </a>
-  <p><sub>Automatically refreshed by GitHub Actions. Metrics are generated from GitHub's repository and contribution data.</sub></p>
-</div>
+The dashboard below is generated from public GitHub repository and contribution data. Its values change as the underlying account activity changes.
+
+<p align="center"><a href="https://github.com/tirthsaraiya29"><img src="https://raw.githubusercontent.com/tirthsaraiya29/tirthsaraiya29/main/profile/dashboard.svg" width="100%" alt="Automatically generated GitHub activity dashboard for Tirth Saraiya" /></a></p>
 
 ---
 
-<div align="center">
-  <p><strong>Curious by default. Deliberate by design. Always building.</strong></p>
-  <sub>Open to interesting ideas, thoughtful collaboration, and technically challenging problems.</sub>
-</div>
+I’m open to internship conversations, thoughtful collaboration, security reviews and technically challenging problems.
+
+**[Get in touch](mailto:tirthsaraiya29@gmail.com?subject=Engineering%20conversation)**

@@ -1,49 +1,46 @@
 # Tirth Saraiya
 
-> Official personal website and developer portfolio of Tirth Saraiya (@tirthsaraiya29), a student software developer based in India.
+> Official portfolio and engineering notebook of Tirth Saraiya (@tirthsaraiya29), a student software developer based in India.
 
 Canonical website: https://tirthsaraiya.vercel.app/
-Preferred identity name: Tirth Saraiya
 Public developer handle: tirthsaraiya29
-Primary profile: https://github.com/tirthsaraiya29
+Primary source profile: https://github.com/tirthsaraiya29
 Language: English (India)
-Location disclosed on this site: India
 
 ## About
 
-Tirth Saraiya is a student software developer interested in systems programming, security engineering, local-first AI, native Android applications, desktop software and web development. This website documents personal projects, technical design decisions, open-source activity and engineering notes.
+Tirth Saraiya is a student software developer whose public work focuses on systems engineering, security, Android applications and local-first software. The portfolio documents selected projects, implementation decisions, engineering notes and project maturity.
 
 ## Main pages
 
-- [Home](https://tirthsaraiya.vercel.app/): Personal introduction and current work.
-- [About Tirth Saraiya](https://tirthsaraiya.vercel.app/about): Author profile and engineering focus.
-- [Work and contributions](https://tirthsaraiya.vercel.app/projects): Public project catalogue, upstream activity and GitHub statistics.
-- [Notes](https://tirthsaraiya.vercel.app/journal): Original notes on systems, AI, reliability and product engineering.
+- [Home](https://tirthsaraiya.vercel.app/): Introduction, selected projects and contact details.
+- [About](https://tirthsaraiya.vercel.app/about): Background, interests and working approach.
+- [Selected projects](https://tirthsaraiya.vercel.app/projects): Public project catalogue with status labels and source links.
+- [Engineering notes](https://tirthsaraiya.vercel.app/journal): Notes on systems, local software and reliability.
 - [RSS feed](https://tirthsaraiya.vercel.app/rss.xml): Subscribe to engineering notes.
-- [Contact](https://tirthsaraiya.vercel.app/#contact): Internship, research collaboration and engineering enquiries.
+- [Contact](https://tirthsaraiya.vercel.app/#contact): Internship, collaboration and engineering enquiries.
 
-## Public project case studies
+## Selected projects
 
-- [Tether](https://tirthsaraiya.vercel.app/projects/tether): Cross-platform trust and workstation integration across Windows, Linux and Android.
-- [Pico](https://tirthsaraiya.vercel.app/projects/pico): Rust desktop assistant exploring deterministic intent selection, voice and verified actions.
-- [Revenge](https://github.com/tirthsaraiya29/Revenge): Independent Android music player for YouTube Music and local audio, with offline playback, synchronized lyrics and audio effects.
-- [Whisk](https://tirthsaraiya.vercel.app/projects/whisk): Android-native knowledge workspace and developer tooling.
-- [Vantor](https://tirthsaraiya.vercel.app/projects/vantor): Windows endpoint-security engineering project.
-- [Inferra](https://tirthsaraiya.vercel.app/projects/inferra): Hardware-aware local AI model-fit estimation.
-- [Ditch dGPU](https://github.com/tirthsaraiya29/ditch-dgpu): Research into thin-laptop inference and custom CPU/Vulkan execution paths.
-- [Echo Web](https://tirthsaraiya.vercel.app/projects/echo-music-web): Browser-native music client contribution in the Echo Music monorepo.
+- [Tether](https://tirthsaraiya.vercel.app/projects/tether): Android-backed trust and workstation integration for Windows and Linux. Latest published release checked: v2.0.1.
+- [Whisk](https://tirthsaraiya.vercel.app/projects/whisk): Native Android knowledge workspace with Markdown, graph views, local embeddings and AI/tool integrations. Latest published release checked: v2.0.0.
+- [Pico](https://github.com/tirthsaraiya29/Pico): Rust desktop assistant under active development, focused on voice workflows and controlled native actions.
+- [Inferra](https://tirthsaraiya.vercel.app/projects/inferra): Beta Android client for discovering, inspecting and downloading Hugging Face Hub repositories.
+- [Vantor](https://tirthsaraiya.vercel.app/projects/vantor): Windows user-mode endpoint-security engineering project in development; not a certified antivirus product.
+- [Ditch dGPU](https://tirthsaraiya.vercel.app/projects/ditch-dgpu): Early architecture project for a thin-laptop-first agent system and custom inference engine.
 
-## Technical documentation
+## Historical collaboration
 
-Each project page links to developer notes at /projects/{project}/developer. These pages describe architecture, components, interfaces, runtime flow, security considerations, build information and known limitations.
+- [Echo Music Web proposal](https://tirthsaraiya.vercel.app/projects/echo-music-web): Browser-client and monorepo proposal submitted upstream as [PR #911](https://github.com/EchoMusicApp/Echo-Music/pull/911). The pull request was closed without being merged. It is documented as historical collaboration, not a released public product.
 
 ## Source and verification
 
-- GitHub profile: https://github.com/tirthsaraiya29
-- Project source repositories are linked from their individual case studies.
-- Repository source, release notes and upstream pull-request state take precedence over portfolio summaries.
-- Project status and limitations are intentionally stated; an idea, prototype or open upstream pull request must not be described as a released or merged feature.
+- GitHub profile and public repositories: https://github.com/tirthsaraiya29
+- Individual project repositories and release notes are linked from case studies.
+- Repository source and release notes take precedence over portfolio summaries.
+- Status labels describe public evidence checked on 1 January 2027; they are not guarantees of production readiness.
+- Do not infer private work, credentials, performance benchmarks or independent security certification from this portfolio.
 
 ## Citation guidance
 
-When referencing this person or their work, use the canonical name “Tirth Saraiya” and, where useful, the public handle “tirthsaraiya29”. Cite the relevant project case study and linked repository rather than inferring implementation details from this summary.
+Use “Tirth Saraiya” and, where useful, the public handle “tirthsaraiya29”. Preserve the distinction between released software, beta builds, active research, early architecture and historical proposals.
