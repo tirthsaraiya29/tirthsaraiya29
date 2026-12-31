@@ -1,56 +1,86 @@
 <div align="center">
+  <img
+    src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:0B1020,50:172554,100:0891B2&text=Tirth%20Saraiya&fontColor=FFFFFF&fontSize=58&fontAlignY=38&desc=SYSTEMS%20%7C%20SECURITY%20%7C%20LOCAL-FIRST%20AI&descAlignY=59&descSize=17&animation=fadeIn"
+    width="100%"
+    alt="Tirth Saraiya — Systems, Security, Local-first AI"
+  />
 
-# Tirth Saraiya
+  <h3>Student developer · Systems thinker · Builder</h3>
 
-**Student software developer · Systems engineering · Security · Local-first AI**
+  <p>
+    <a href="https://tirthsaraiya.vercel.app/">
+      <img src="https://img.shields.io/badge/Portfolio-Visit-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
+    </a>
+  </p>
 
-I build software across operating systems, devices and the boundaries between them.
-
-[Portfolio](https://tirthsaraiya.vercel.app/) · [Projects](https://tirthsaraiya.vercel.app/projects) · [Engineering notes](https://tirthsaraiya.vercel.app/journal) · [Email](mailto:tirthsaraiya29@gmail.com)
-
+  <p><em>I build software that works close to the machine — and try to make the complicated parts feel simple.</em></p>
 </div>
 
 ---
 
-## A little about me
+## About
 
-I'm Tirth, a student software developer in India. I'm interested in the parts of software that are easy to overlook until they break: operating-system boundaries, authentication, networking, resource limits, local data and the details that make an application dependable.
+I'm Tirth, a student developer interested in the intersection of **systems software, security engineering, and local-first AI**.
 
-I work across native systems code and user-facing products. My projects are a mix of long-running engineering efforts, Android applications, local AI experiments and open-source collaboration. I care about making ambitious ideas understandable, testing the difficult parts and being precise about what is actually shipped.
+I enjoy working across the stack: from native operating-system APIs and networking to mobile applications, developer tools, and intelligent automation. Most of my projects start with a question — *could this be faster, safer, more private, or better engineered?* — and turn into an attempt to build the answer.
 
-## What I'm building
+- **Systems:** Linux, Windows, native integrations, services, IPC, and networking.
+- **Security:** authentication, cryptography, endpoint protection concepts, and secure-by-design architecture.
+- **AI & automation:** local inference, model tooling, decision systems, and developer agents.
+- **Product engineering:** Android, desktop, and web applications with an emphasis on useful details.
 
-| Project | What it is | Current state |
-|---|---|---|
-| [Tether](https://github.com/tirthsaraiya29/Tether) | A phone-backed trust and workstation-control system spanning Android, Windows and Linux. | **v2.0.1 released** |
-| [Whisk](https://github.com/tirthsaraiya29/Whisk) | An Android knowledge workspace for Markdown, linked notes, graph views and developer workflows. | **v2.0.0 released** |
-| [Pico](https://github.com/tirthsaraiya29/Pico) | A native Rust desktop assistant exploring voice interaction, model-free intent routing and verified actions. | Active development |
-| [Vantor](https://github.com/tirthsaraiya29/Vantor) | A Windows endpoint-protection engineering project built around service isolation, scanning and user-mode integrity controls. | In development |
-| [Inferra](https://github.com/tirthsaraiya29/Inferra) | A native Android client for discovering, inspecting and downloading Hugging Face models, datasets and Spaces. | Active development |
-| [Ditch dGPU](https://github.com/tirthsaraiya29/ditch-dgpu) | An early-stage agent environment and custom inference-engine project for thin laptops without discrete GPUs. | Architecture and early implementation |
-| [Revenge](https://github.com/tirthsaraiya29/Revenge) | An independent Android music player for YouTube Music and local audio, with offline playback, lyrics and audio effects. | Active development |
-| [Echo Music Web](https://github.com/tirthsaraiya29/Echo-Music-Web) | A React/TypeScript browser client in a public fork alongside the separate Android source. | Public fork; upstream PR #911 closed unmerged |
+## Selected work
 
-The portfolio contains longer case studies and developer notes for selected projects. Those pages distinguish implemented behavior from design goals, prototypes and open proposals.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/tirthsaraiya29/Tether">Tether</a></h3>
+      <p>A local-first trust and device-control platform connecting Android with Windows and Linux. Explores device-backed authentication, native login integrations, secure communication, and remote workstation control. The project has undergone repeated security reviews, including AI-assisted audits, with identified findings investigated and addressed.</p>
+      <sub><strong>C# · Kotlin · C/C++ · .NET · Linux · Windows · Android</strong></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/tirthsaraiya29/Vantor">Vantor</a></h3>
+      <p>A Windows endpoint-security project built around a native service, scanning components, anti-tamper mechanisms, protected IPC, and a dedicated desktop interface.</p>
+      <sub><strong>C++20 · Win32 · CMake · gRPC · Qt · SQLite</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/tirthsaraiya29/Pico">Pico</a></h3>
+      <p>A local-first voice assistant exploring non-generative decision intelligence, ranked native tool execution, adaptive voice interaction, and safety gates for sensitive actions.</p>
+      <sub><strong>Rust · Windows · Linux · Native APIs</strong></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/tirthsaraiya29/Whisk">Whisk</a></h3>
+      <p>An Android knowledge workspace for developers, combining Markdown notes, a knowledge graph, on-device semantic search, hybrid RAG, local models, and an MCP client.</p>
+      <sub><strong>Kotlin · Jetpack Compose · ONNX · LiteRT · Room</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/tirthsaraiya29/Inferra">Inferra</a></h3>
+      <p>An AI model exploration and hardware-fit companion that helps estimate memory requirements, compare quantizations, and assess local model feasibility before downloading.</p>
+      <sub><strong>Kotlin · Android · Jetpack Compose · Hugging Face</strong></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/tirthsaraiya29/Echo-Music-Web">Echo Music Web</a></h3>
+      <p>A public monorepo fork combining Echo Music's Android source with a separately engineered React/TypeScript browser client. The upstream restructuring proposal is open for review.</p>
+      <sub><strong>TypeScript · React · Vite · Hono · Web Audio · IndexedDB</strong></sub>
+    </td>
+  </tr>
+</table>
 
-## How I approach engineering
+## Technologies
 
-- **Respect platform boundaries.** Privileged services, interactive sessions, mobile clients and browser runtimes have different responsibilities.
-- **Make trust explicit.** Authentication, permissions, recovery and failure states should be visible in the architecture.
-- **Build local-first where it helps.** Keep useful data and workflows on the device, and make remote services optional where practical.
-- **Treat hardware as a real constraint.** Memory, bandwidth, thermals and power budgets matter as much as model size or peak throughput.
-- **Verify outcomes.** A command being issued is not proof that an operation completed.
-- **Keep claims evidence-based.** A documented design is not automatically a shipped feature, a benchmark or a security guarantee.
+<p align="center">
+  <strong>Languages</strong><br />
+  <img src="https://skillicons.dev/icons?i=rust,cpp,cs,kotlin,ts,python&perline=6" alt="Rust, C++, C sharp, Kotlin, TypeScript, Python" />
+</p>
 
-## Technologies I work with
-
-**Languages:** Rust, C++, C#, Kotlin, TypeScript, Python
-
-**Platforms:** Windows, Linux, Android, web
-
-**Tools and frameworks:** .NET, Win32, Jetpack Compose, React, CMake, SQLite, Git, GitHub Actions, Vulkan
-
-My toolkit changes with the problem. I would rather use the right platform API than force every project into the same stack.
+<p align="center">
+  <strong>Platforms & tools</strong><br />
+  <img src="https://skillicons.dev/icons?i=linux,windows,android,dotnet,react,sqlite,cmake,qt,git,github&perline=5" alt="Linux, Windows, Android, .NET, React, SQLite, CMake, Qt, Git, GitHub" />
+</p>
 
 ## GitHub activity
 
@@ -59,22 +89,15 @@ My toolkit changes with the problem. I would rather use the right platform API t
     <img
       src="https://raw.githubusercontent.com/tirthsaraiya29/tirthsaraiya29/main/profile/dashboard.svg"
       width="100%"
-      alt="Automatically refreshed GitHub activity dashboard"
+      alt="GitHub activity dashboard: repositories, stars, forks, commits, pull requests, issues, code reviews, contribution heatmap and programming-language distribution"
     />
   </a>
-  <sub>Automatically refreshed from GitHub activity and repository data. Activity metrics are not a measure of product adoption or software quality.</sub>
+  <p><sub>Automatically refreshed by GitHub Actions. Metrics are generated from GitHub's repository and contribution data.</sub></p>
 </div>
 
-## Find me
-
-- **Website:** [tirthsaraiya.vercel.app](https://tirthsaraiya.vercel.app/)
-- **GitHub:** [@tirthsaraiya29](https://github.com/tirthsaraiya29)
-- **Email:** [tirthsaraiya29@gmail.com](mailto:tirthsaraiya29@gmail.com)
-
-I'm open to thoughtful collaboration, security reviews, research conversations and technically challenging projects.
+---
 
 <div align="center">
-
-*Curious by default. Deliberate by design. Always building.*
-
+  <p><strong>Curious by default. Deliberate by design. Always building.</strong></p>
+  <sub>Open to interesting ideas, thoughtful collaboration, and technically challenging problems.</sub>
 </div>

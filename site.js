@@ -24,23 +24,8 @@
         nav.setAttribute("data-open",open?"false":"true");
         menuButton.setAttribute("aria-expanded",open?"false":"true");
       });
-      var closeMenu=function(){
-        nav.setAttribute("data-open","false");
-        menuButton.setAttribute("aria-expanded","false");
-      };
       nav.addEventListener("click",function(event){
-        if(event.target.closest("a")){closeMenu();}
-      });
-      document.addEventListener("keydown",function(event){
-        if(event.key==="Escape"&&nav.getAttribute("data-open")==="true"){
-          closeMenu();
-          menuButton.focus();
-        }
-      });
-      document.addEventListener("click",function(event){
-        if(nav.getAttribute("data-open")==="true"&&!nav.contains(event.target)&&!menuButton.contains(event.target)){
-          closeMenu();
-        }
+        if(event.target.closest("a")){nav.setAttribute("data-open","false");menuButton.setAttribute("aria-expanded","false");}
       });
     }
     var path=location.pathname.replace(/\.html$/,"").replace(/\/+$/,"")||"/";
