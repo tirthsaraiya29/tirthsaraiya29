@@ -297,7 +297,8 @@ footer .nav-contact{display:none}
 }
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{font-family:var(--sans);font-size:15px;line-height:1.7;letter-spacing:-.012em;background:var(--bg);color:var(--ink)}
-body::before{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;content:"";opacity:.22;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+body::before{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;content:"";opacity:.22;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+body>*{position:relative;z-index:1}
 a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{color:var(--strong)}
 .wrap{width:min(var(--wrap),calc(100% - var(--gutter)*2));margin-inline:auto}
