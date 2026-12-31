@@ -35,14 +35,14 @@ Tirth Saraiya is a student software developer interested in systems programming,
 
 ## Technical documentation
 
-Each project page links to developer notes at /projects/{project}/developer. These pages describe architecture, components, interfaces, runtime flow, security considerations, build information and known limitations.
+Selected case studies link to deeper developer notes at /projects/{project}/developer. These pages describe architecture, components, interfaces, runtime flow, security assumptions, build information and known limitations. Early-stage projects are labelled as such and may not yet have a separate technical documentation page.
 
 ## Source and verification
 
 - GitHub profile: https://github.com/tirthsaraiya29
 - Project source repositories are linked from their individual case studies.
 - Repository source, release notes and upstream pull-request state take precedence over portfolio summaries.
-- Project status and limitations are intentionally stated; an idea, prototype or open upstream pull request must not be described as a released or merged feature.
+- Project status and limitations are intentionally stated; an idea, prototype or unmerged upstream proposal must not be described as a released or accepted feature.
 
 ## Citation guidance
 
