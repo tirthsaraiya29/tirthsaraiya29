@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Selected Work: Tirth Saraiya</title>
   <meta name="description" content="Selected software projects by Tirth Saraiya, with plain-language descriptions, source links and clear development status.">
   <meta name="google-site-verification" content="BT4q8o6im2Y1Km2PUnnTQuFCsMK98gJu4Q0GzhEZbo8">
   <meta name="google-site-verification" content="bSAQQXj7Aw_JDY7QFm03J_oLp8rMT_hLzYYuJzyheYM">
   <meta name="msvalidate.01" content="7156CB86643432F6561AB335C6817F7A">
   <meta name="author" content="Tirth Saraiya">
-  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#090a0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="canonical" href="https://tirthsaraiya.vercel.app/projects">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">Tirth Saraiya</span>
-          <span class="brand-note">Independent engineering</span>
+          <span class="brand-note">Systems &amp; software</span>
         </span>
       </a>
       <nav class="nav" data-site-nav data-open="false" aria-label="Main navigation">
@@ -49,11 +49,11 @@
         <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-tools">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <span aria-hidden="true">◐</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
         <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false">
-          <span aria-hidden="true">☰</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -63,79 +63,68 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Work</span></div>
-        <p class="eyebrow">Selected projects and engineering work</p>
+        <p class="eyebrow">Public project catalogue</p>
         <h1>Work built around <em>real constraints.</em></h1>
-        <p class="lead">A selection of software I’ve built or actively explored. Each entry explains the problem in plain language, links to its source and makes its development status clear.</p>
+        <p class="lead">Software I’ve built or actively explored. Filter by status below. Every entry links to its source and states its maturity directly.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Featured projects</p>
-            <h2 class="section-title">Released, evolving and in progress.</h2>
-          </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by status">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="released" aria-pressed="false">Released</button>
+          <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">In progress</button>
+          <button class="filter-btn" type="button" data-filter="archive" aria-pressed="false">Archive</button>
+          <span class="filter-count" data-filter-count>Showing 7 projects</span>
         </div>
+
         <div class="project-list">
-          <article class="project-featured">
-            <div>
-              <div class="card-top">
-                <span class="mono">Systems · Security · Cross-platform</span>
-                <span class="status shipped">Released · v2.0.1</span>
-              </div>
-              <h3>Tether</h3>
-              <p>A phone-backed trust and workstation-control system connecting Android with Windows and Linux. The core path uses direct local-network communication, with native integration on each platform.</p>
-              <div class="tag-row">
-                <span class="tag">Kotlin</span>
-                <span class="tag">C# / .NET</span>
-                <span class="tag">C++</span>
-                <span class="tag">Linux</span>
-              </div>
-              <a class="card-link" href="/projects/tether">Read Tether case study</a>
+          <article class="card project-card" data-category="released">
+            <div class="card-top">
+              <span class="mono">Systems · Security</span>
+              <span class="status shipped">Released · v2.0.1</span>
             </div>
-            <dl class="featured-rail">
-              <div class="featured-spec">
-                <dt>Status</dt>
-                <dd>Released · v2.0.1</dd>
-              </div>
-              <div class="featured-spec">
-                <dt>Platforms</dt>
-                <dd>Android, Windows, Linux</dd>
-              </div>
-              <div class="featured-spec">
-                <dt>Repository</dt>
-                <dd><a href="https://github.com/tirthsaraiya29/Tether">Source on GitHub ↗</a></dd>
-              </div>
-            </dl>
+            <h3>Tether</h3>
+            <p>A phone-backed trust and workstation-control system connecting Android with Windows and Linux over direct TLS 1.3 LAN transport.</p>
+            <div class="tag-row">
+              <span class="tag">Kotlin</span>
+              <span class="tag">C# / .NET</span>
+              <span class="tag">C++</span>
+              <span class="tag">Linux</span>
+            </div>
+            <div class="card-footer">
+              <a href="/projects/tether">Case study</a>
+              <a href="https://github.com/tirthsaraiya29/Tether" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-category="released">
             <div class="card-top">
-              <span class="mono">Android · Knowledge workspace</span>
+              <span class="mono">Android · Knowledge</span>
               <span class="status shipped">Released · v2.0.0</span>
             </div>
             <h3>Whisk</h3>
-            <p>A native Android workspace for Markdown notes, connected ideas, graph views and developer tools, with local and hosted AI integrations.</p>
+            <p>A native Android workspace for Markdown notes, connected ideas, graph views and hybrid local/cloud AI integrations.</p>
             <div class="tag-row">
               <span class="tag">Kotlin</span>
-              <span class="tag">Jetpack Compose</span>
+              <span class="tag">Compose</span>
               <span class="tag">Room</span>
-              <span class="tag">ONNX Runtime</span>
+              <span class="tag">ONNX</span>
             </div>
             <div class="card-footer">
               <a href="/projects/whisk">Case study</a>
-              <a href="https://github.com/tirthsaraiya29/Whisk">Source ↗</a>
+              <a href="https://github.com/tirthsaraiya29/Whisk" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-category="active">
             <div class="card-top">
               <span class="mono">Rust · Desktop · Voice</span>
-              <span class="status research">Active R&amp;D</span>
+              <span class="status">Active R&amp;D</span>
             </div>
             <h3>Pico</h3>
-            <p>A local-first desktop assistant exploring voice workflows, intent selection and policy-controlled native actions. It remains under active engineering rather than being presented as a finished release.</p>
+            <p>A local-first desktop assistant exploring voice workflows, non-generative intent selection and policy-controlled native actions.</p>
             <div class="tag-row">
               <span class="tag">Rust</span>
               <span class="tag">Windows</span>
@@ -144,17 +133,17 @@
             </div>
             <div class="card-footer">
               <a href="/projects/pico">Case study</a>
-              <a href="https://github.com/tirthsaraiya29/Pico">Source ↗</a>
+              <a href="https://github.com/tirthsaraiya29/Pico" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-category="active">
             <div class="card-top">
               <span class="mono">Android · Hugging Face Hub</span>
               <span class="status beta">Beta · v0.0.1-beta2</span>
             </div>
             <h3>Inferra</h3>
-            <p>An Android-native way to browse Hugging Face: find models, datasets and Spaces, inspect repository files, bookmark useful work and download artifacts.</p>
+            <p>An Android-native client for finding Hugging Face models, datasets and Spaces, inspecting files, bookmarking repos and downloading artifacts.</p>
             <div class="tag-row">
               <span class="tag">Kotlin</span>
               <span class="tag">Compose</span>
@@ -163,17 +152,17 @@
             </div>
             <div class="card-footer">
               <a href="/projects/inferra">Case study</a>
-              <a href="https://github.com/tirthsaraiya29/Inferra">Source ↗</a>
+              <a href="https://github.com/tirthsaraiya29/Inferra" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-category="active">
             <div class="card-top">
               <span class="mono">Windows · Endpoint security</span>
-              <span class="status development">In development</span>
+              <span class="status">In development</span>
             </div>
             <h3>Vantor</h3>
-            <p>A Windows user-mode endpoint-security engineering study, built around a separated service, scanning components, a local backend and a desktop interface.</p>
+            <p>A Windows user-mode endpoint-security study with separated service, scanning components, gRPC backend and Qt desktop interface.</p>
             <div class="tag-row">
               <span class="tag">C++20</span>
               <span class="tag">Win32</span>
@@ -182,65 +171,62 @@
             </div>
             <div class="card-footer">
               <a href="/projects/vantor">Case study</a>
-              <a href="https://github.com/tirthsaraiya29/Vantor">Source ↗</a>
+              <a href="https://github.com/tirthsaraiya29/Vantor" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-category="active">
             <div class="card-top">
               <span class="mono">Local AI · Agent systems</span>
-              <span class="status early">Early development</span>
+              <span class="status">Early dev</span>
             </div>
             <h3>Ditch dGPU</h3>
-            <p>An early architecture project for a local-first engineering agent and custom inference engine aimed at thin laptops that rely on integrated graphics or the CPU.</p>
+            <p>An early architecture project for a local-first engineering agent and custom inference engine aimed at thin laptops without discrete GPUs.</p>
             <div class="tag-row">
               <span class="tag">Rust</span>
               <span class="tag">CPU</span>
               <span class="tag">Vulkan</span>
-              <span class="tag">Agent runtime</span>
             </div>
             <div class="card-footer">
               <a href="/projects/ditch-dgpu">Project brief</a>
-              <a href="https://github.com/tirthsaraiya29/ditch-dgpu">Source ↗</a>
+              <a href="https://github.com/tirthsaraiya29/ditch-dgpu" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
-        </div>
-        <p class="small-note status-note">Status labels describe public repository and release evidence checked on 1 January 2027. They are not certifications or guarantees of production readiness.</p>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Past collaboration</p>
-            <h2 class="section-title">Work that is worth documenting honestly.</h2>
-          </div>
+          <article class="card project-card" data-category="archive">
+            <div class="card-top">
+              <span class="mono">Upstream proposal · PR #911</span>
+              <span class="status">Closed · not merged</span>
+            </div>
+            <h3>Echo Music Web</h3>
+            <p>React and TypeScript browser-client exploration and monorepo restructuring proposal submitted upstream with @yashsoni48. Closed without merge.</p>
+            <div class="tag-row">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Hono</span>
+            </div>
+            <div class="card-footer">
+              <a href="/projects/echo-music-web">Project notes</a>
+              <a href="https://github.com/EchoMusicApp/Echo-Music/pull/911" target="_blank" rel="noopener noreferrer">PR #911 ↗</a>
+            </div>
+          </article>
+
+          <p class="filter-empty" data-filter-empty data-hidden="true">No projects match this filter yet. Select “All” to see the full catalogue.</p>
         </div>
-        <article class="history-card">
-          <div>
-            <span class="mono">Echo Music Web · Upstream proposal</span>
-            <h3>Browser-client and monorepo proposal</h3>
-            <p>I built a React and TypeScript browser client prototype for Echo Music and submitted an upstream repository-restructuring proposal with another contributor. PR #911 was closed without being merged. The browser client is not presented here as a released public product.</p>
-          </div>
-          <div class="history-meta">
-            <span class="status closed">Closed · not merged</span>
-            <a href="https://github.com/EchoMusicApp/Echo-Music/pull/911">Read upstream PR #911 ↗</a>
-            <a href="/projects/echo-music-web">Read project notes</a>
-          </div>
-        </article>
+
+        <p class="small-note status-note">Status labels describe public repository and release evidence checked on 1 January 2027. They are not certifications or guarantees of production readiness.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">A note on scope</p>
-          <h2 class="section-title">No inflated project counts. No pretend launches.</h2>
+          <p class="eyebrow">Scope discipline</p>
+          <h2 class="section-title">No inflated counts. No pretend launches.</h2>
         </div>
         <div class="intro-copy">
-          <p>This page focuses on work that has a useful public source trail. Private repositories, archived concepts and forks of other projects are not counted as original public products. A proposal is labelled as a proposal; an early architecture is labelled as early work.</p>
-          <p>For implementation details, use the linked source repositories and project-specific developer notes. Repository source and release notes take precedence when implementation details change.</p>
+          <p>This catalogue only lists work with a public source or upstream trail. Private repositories, archived concepts and forks are not counted as original shipped products.</p>
+          <p>Repository source code and release notes take precedence whenever implementation details move ahead of a summary page.</p>
         </div>
       </div>
     </section>
@@ -259,7 +245,7 @@
           <a href="/projects">Work</a>
           <a href="/journal">Notes</a>
           <a href="/about">About</a>
-          <a href="https://github.com/tirthsaraiya29">GitHub ↗</a>
+          <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
         <span>Based in India · Built independently</span>
       </div>

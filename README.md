@@ -2,7 +2,7 @@
 
 **Student software developer · Systems · Security · Android · Local-first software**
 
-I build software across the boundaries between devices, operating systems and the people using them. My projects range from a phone-backed workstation trust system to native Android tools and early experiments in local AI infrastructure.
+I build software across the boundaries between devices, operating systems and the people using them. My work spans a phone-backed workstation trust system, native Android tools and early experiments in local AI infrastructure.
 
 **[Portfolio](https://tirthsaraiya.vercel.app) · [GitHub](https://github.com/tirthsaraiya29) · [Email](mailto:tirthsaraiya29@gmail.com)**
 
@@ -17,7 +17,7 @@ I build software across the boundaries between devices, operating systems and th
 | [Vantor](https://github.com/tirthsaraiya29/Vantor) | Windows user-mode endpoint-security engineering study with separated service, scanning and desktop components. | **In development** |
 | [Ditch dGPU](https://github.com/tirthsaraiya29/ditch-dgpu) | Early design for a thin-laptop-first agent environment and custom CPU/Vulkan inference engine. | **Early development** |
 
-Project status is intentional: a published release, a beta, active research and an architectural experiment are not interchangeable. See the [project pages](https://tirthsaraiya.vercel.app/projects) for context and implementation notes.
+Project status labels are intentional: a published release, a beta, active research and an architectural experiment are not interchangeable. See the [project catalogue](https://tirthsaraiya.vercel.app/projects) for case studies and developer notes.
 
 ## How I approach engineering
 
@@ -28,12 +28,12 @@ Project status is intentional: a published release, a beta, active research and 
 
 ## GitHub activity
 
-The dashboard below is generated from public GitHub repository and contribution data. Its values change as the underlying account activity changes.
+The dashboard below is generated from public GitHub repository and contribution data and updates via GitHub Actions.
 
 <p align="center"><a href="https://github.com/tirthsaraiya29"><img src="https://raw.githubusercontent.com/tirthsaraiya29/tirthsaraiya29/main/profile/dashboard.svg" width="100%" alt="Automatically generated GitHub activity dashboard for Tirth Saraiya" /></a></p>
 
 ---
 
-I’m open to internship conversations, thoughtful collaboration, security reviews and technically challenging problems.
+Open to internship conversations, security reviews, systems collaborations and technically demanding work.
 
-**[Get in touch](mailto:tirthsaraiya29@gmail.com?subject=Engineering%20conversation)**
+**[Start a conversation](mailto:tirthsaraiya29@gmail.com?subject=Engineering%20conversation)**

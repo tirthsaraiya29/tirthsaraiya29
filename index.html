@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Tirth Saraiya: Systems, Security &amp; Software</title>
   <meta name="description" content="Tirth Saraiya is a student software developer in India building across systems engineering, security, Android and local-first software.">
   <meta name="google-site-verification" content="BT4q8o6im2Y1Km2PUnnTQuFCsMK98gJu4Q0GzhEZbo8">
   <meta name="google-site-verification" content="bSAQQXj7Aw_JDY7QFm03J_oLp8rMT_hLzYYuJzyheYM">
   <meta name="msvalidate.01" content="7156CB86643432F6561AB335C6817F7A">
   <meta name="author" content="Tirth Saraiya">
-  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#090a0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="canonical" href="https://tirthsaraiya.vercel.app/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">Tirth Saraiya</span>
-          <span class="brand-note">Independent engineering</span>
+          <span class="brand-note">Systems &amp; software</span>
         </span>
       </a>
       <nav class="nav" data-site-nav data-open="false" aria-label="Main navigation">
@@ -49,11 +49,11 @@
         <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-tools">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <span aria-hidden="true">◐</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
         <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false">
-          <span aria-hidden="true">☰</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -63,44 +63,64 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Tirth Saraiya <span>/</span> Systems, Security &amp; Software</p>
-          <h1>I build software for the hard parts <em>between systems.</em></h1>
-          <p class="hero-lede">I’m a student software developer in India working across operating systems, security, Android and local-first software, turning platform constraints into tools people can actually use.</p>
-          <p class="hero-support">The details matter: how devices establish trust, how services hand work to the right process, how data stays on the device, and how an interface makes a complicated system clear.</p>
+          <p class="eyebrow">Tirth Saraiya <span>/</span> India · UTC+5:30</p>
+          <h1>Software built for the hard parts <em>between systems.</em></h1>
+          <p class="hero-lede">I’m a student software developer working across operating systems, device trust, Android and local-first software. I turn platform constraints into tools people can inspect and rely on.</p>
+          <p class="hero-support">Every project states what it actually is: released software, beta build, active research or early architecture.</p>
           <div class="actions">
             <a class="button primary" href="/projects">View selected work</a>
-            <a class="button quiet" href="/about">About Tirth</a>
+            <a class="button" href="/projects/tether">Read Tether case study</a>
+          </div>
+          <div class="hero-meta-bar">
+            <span>Latest release: <strong>Tether v2.0.1</strong></span>
+            <span>Status verified: <strong>1 Jan 2027</strong></span>
           </div>
         </div>
-        <aside class="hero-side">
-          <p class="section-kicker">Latest release · 31 Dec 2026</p>
-          <p class="release-title">Tether v2.0.1</p>
-          <p>A Linux-focused patch for SELinux compatibility and clearer installer diagnostics. Windows and Android apps are unchanged.</p>
-          <div class="release-links">
-            <a href="/projects/tether">Read Tether case study</a>
-            <a href="https://github.com/tirthsaraiya29/Tether/releases/tag/v2.0.1">Release notes ↗</a>
-          </div>
-          <div class="release-rule"></div>
-          <p class="section-kicker">What I work across</p>
-          <ul class="focus-list">
-            <li><span>01</span> Systems and operating systems</li>
-            <li><span>02</span> Security and device trust</li>
-            <li><span>03</span> Android and local-first software</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">A useful place to start</p>
-          <h2 class="section-title">A bit more than a list of technologies.</h2>
-        </div>
-        <div class="intro-copy">
-          <p>In plain terms, I build apps and tools that connect phones, computers, operating systems and the software people rely on. Some projects are released; others are still being tested or explored.</p>
-          <p>I like working through the whole problem: understanding the constraints, designing the architecture, implementing the feature, checking how it fails, and making the experience understandable to someone who did not build it.</p>
-        </div>
+        <aside class="hero-plate" aria-label="Tether latest release architecture preview">
+          <div class="hero-plate-head">
+            <span class="mono">Latest release · 31 Dec 2026</span>
+            <span class="status shipped">v2.0.1</span>
+          </div>
+          <div class="hero-plate-visual">
+            <svg viewBox="0 0 380 200" role="img" aria-label="Tether trust flow diagram from Android companion over TLS 1.3 LAN to workstation service and session helper">
+              <defs>
+                <marker id="hero-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1l6 3-6 3" fill="none" stroke="#e5a176" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <rect x="8" y="34" width="104" height="62" rx="10" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="60" y="60" text-anchor="middle" fill="var(--strong)" font-size="11.5" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Android</text>
+              <text x="60" y="77" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Keystore ID</text>
+
+              <line x1="114" y1="65" x2="146" y2="65" stroke="#e5a176" stroke-width="1.5" marker-end="url(#hero-arrow)"/>
+
+              <rect x="148" y="34" width="84" height="62" rx="10" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+              <text x="190" y="60" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="SFMono-Regular,Consolas,monospace" font-weight="600">TLS 1.3</text>
+              <text x="190" y="77" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Direct LAN</text>
+
+              <line x1="234" y1="65" x2="266" y2="65" stroke="#e5a176" stroke-width="1.5" marker-end="url(#hero-arrow)"/>
+
+              <rect x="268" y="16" width="104" height="58" rx="10" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="320" y="42" text-anchor="middle" fill="var(--strong)" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Service</text>
+              <text x="320" y="58" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Session 0 / PAM</text>
+
+              <line x1="320" y1="76" x2="320" y2="114" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#hero-arrow)"/>
+
+              <rect x="236" y="116" width="136" height="58" rx="10" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="304" y="142" text-anchor="middle" fill="var(--strong)" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Session helper</text>
+              <text x="304" y="158" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Interactive desktop</text>
+
+              <rect x="8" y="116" width="208" height="58" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+              <text x="22" y="140" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">PATCH v2.0.1</text>
+              <text x="22" y="157" fill="var(--ink)" font-size="10.5" font-family="ui-sans-serif,system-ui,sans-serif">Linux SELinux &amp; diagnostics</text>
+            </svg>
+          </div>
+          <div class="hero-plate-foot">
+            <a href="/projects/tether">Open case study</a>
+            <a href="https://github.com/tirthsaraiya29/Tether/releases/tag/v2.0.1" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -109,106 +129,167 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Selected work</p>
-            <h2 class="section-title">A few things I’m building.</h2>
+            <h2 class="section-title">Flagship systems &amp; software.</h2>
           </div>
-          <a class="text-link" href="/projects">View all projects</a>
+          <a class="text-link" href="/projects">Browse all projects</a>
         </div>
-        <div class="work-showcase">
-          <article class="project-featured">
-            <div>
+
+        <div class="showcase-stack">
+          <article class="showcase-plate" data-reveal>
+            <div class="plate-visual">
+              <svg viewBox="0 0 460 210" role="img" aria-label="Tether cross-platform trust boundary diagram">
+                <defs>
+                  <marker id="t-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1l6 3-6 3" fill="none" stroke="#e5a176" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+                <rect x="14" y="64" width="112" height="82" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="70" y="96" text-anchor="middle" fill="var(--strong)" font-size="12.5" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Android App</text>
+                <text x="70" y="114" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="SFMono-Regular,Consolas,monospace">Keystore identity</text>
+                <text x="70" y="130" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="SFMono-Regular,Consolas,monospace">Pairing state</text>
+
+                <line x1="128" y1="105" x2="168" y2="105" stroke="#e5a176" stroke-width="1.6" marker-end="url(#t-arr)"/>
+
+                <rect x="170" y="72" width="102" height="66" rx="10" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+                <text x="221" y="101" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-family="SFMono-Regular,Consolas,monospace" font-weight="600">TLS 1.3 LAN</text>
+                <text x="221" y="119" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">mDNS + Direct TCP</text>
+
+                <line x1="274" y1="88" x2="314" y2="58" stroke="#e5a176" stroke-width="1.4" marker-end="url(#t-arr)"/>
+                <line x1="274" y1="122" x2="314" y2="152" stroke="#e5a176" stroke-width="1.4" marker-end="url(#t-arr)"/>
+
+                <rect x="316" y="20" width="130" height="72" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="381" y="48" text-anchor="middle" fill="var(--strong)" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Windows Host</text>
+                <text x="381" y="65" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">.NET Service + COM</text>
+                <text x="381" y="80" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Session Helper IPC</text>
+
+                <rect x="316" y="118" width="130" height="72" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="381" y="146" text-anchor="middle" fill="var(--strong)" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Linux Host</text>
+                <text x="381" y="163" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">PAM integration</text>
+                <text x="381" y="178" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">SELinux policy</text>
+              </svg>
+              <span class="plate-visual-caption">Fig 01 · Local-network trust boundary</span>
+            </div>
+            <div class="plate-body">
               <div class="card-top">
-                <span class="mono">Systems · Security · Cross-platform</span>
+                <span class="mono">Systems · Security</span>
                 <span class="status shipped">Released · v2.0.1</span>
               </div>
               <h3>Tether</h3>
-              <p>Connect an Android phone to a Windows or Linux workstation for local device trust, authentication and control workflows over a direct local-network path.</p>
+              <p>Connect an Android phone to a Windows or Linux workstation as a local cryptographic trust anchor for authentication, lock and control workflows without a cloud relay.</p>
               <div class="tag-row">
-                <span class="tag">Windows</span>
-                <span class="tag">Linux</span>
-                <span class="tag">Android</span>
+                <span class="tag">Kotlin</span>
                 <span class="tag">C# / .NET</span>
                 <span class="tag">C++</span>
+                <span class="tag">Linux PAM</span>
               </div>
-              <a class="card-link" href="/projects/tether">Read Tether case study</a>
-            </div>
-            <dl class="featured-rail">
-              <div class="featured-spec">
-                <dt>Core focus</dt>
-                <dd>Device trust &amp; session boundaries</dd>
+              <div class="plate-actions">
+                <a href="/projects/tether">Read case study</a>
+                <a class="source-link" href="https://github.com/tirthsaraiya29/Tether" target="_blank" rel="noopener noreferrer">Source ↗</a>
               </div>
-              <div class="featured-spec">
-                <dt>Latest patch</dt>
-                <dd>v2.0.1 (SELinux &amp; installer diagnostics)</dd>
-              </div>
-              <div class="featured-spec">
-                <dt>Source</dt>
-                <dd><a href="https://github.com/tirthsaraiya29/Tether">github.com/tirthsaraiya29/Tether ↗</a></dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="card project-card">
-            <div class="card-top">
-              <span class="mono">Android · Knowledge</span>
-              <span class="status shipped">Released · v2.0.0</span>
-            </div>
-            <h3>Whisk</h3>
-            <p>A native Android workspace for Markdown notes, connected ideas, knowledge graphs and a hybrid local/cloud AI toolkit.</p>
-            <div class="tag-row">
-              <span class="tag">Kotlin</span>
-              <span class="tag">Compose</span>
-              <span class="tag">ONNX</span>
-            </div>
-            <div class="card-footer">
-              <a href="/projects/whisk">Read Whisk case study</a>
-              <a href="https://github.com/tirthsaraiya29/Whisk">Source ↗</a>
             </div>
           </article>
 
-          <article class="card project-card">
-            <div class="card-top">
-              <span class="mono">Rust · Desktop · Voice</span>
-              <span class="status research">Active R&amp;D</span>
-            </div>
-            <h3>Pico</h3>
-            <p>A local-first desktop assistant exploring voice interaction, deliberate tool selection and safer operating-system actions.</p>
-            <div class="tag-row">
-              <span class="tag">Rust</span>
-              <span class="tag">Windows</span>
-              <span class="tag">Linux</span>
-            </div>
-            <div class="card-footer">
-              <a href="/projects/pico">Read Pico case study</a>
-              <a href="https://github.com/tirthsaraiya29/Pico">Source ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+          <article class="showcase-plate reverse" data-reveal>
+            <div class="plate-visual">
+              <svg viewBox="0 0 460 210" role="img" aria-label="Whisk knowledge store and hybrid retrieval diagram">
+                <rect x="20" y="34" width="136" height="142" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="88" y="64" text-anchor="middle" fill="var(--strong)" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Markdown Vault</text>
+                <rect x="38" y="80" width="100" height="10" rx="3" fill="var(--surface-2)"/>
+                <rect x="38" y="98" width="84" height="10" rx="3" fill="var(--surface-2)"/>
+                <rect x="38" y="116" width="92" height="10" rx="3" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+                <text x="88" y="156" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Room + Backlinks</text>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">How I approach the work</p>
-            <h2 class="section-title">The engineering behind the interface.</h2>
-          </div>
-        </div>
-        <div class="grid-3">
-          <article class="principle">
-            <span class="principle-index">01</span>
-            <h3>Respect the platform</h3>
-            <p>Use the operating system’s real capabilities and boundaries. Don’t imitate a native feature with a fragile shortcut when the platform provides a proper integration point.</p>
+                <circle cx="242" cy="70" r="24" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="1.5"/>
+                <circle cx="298" cy="126" r="18" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <circle cx="222" cy="148" r="16" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <line x1="258" y1="88" x2="285" y2="112" stroke="var(--accent)" stroke-width="1.4"/>
+                <line x1="236" y1="93" x2="226" y2="132" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <line x1="238" y1="145" x2="280" y2="130" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="158" y1="90" x2="218" y2="74" stroke="var(--line-strong)" stroke-width="1.3"/>
+                <text x="258" y="186" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Graph &amp; Spatial Canvas</text>
+
+                <rect x="336" y="42" width="110" height="58" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="391" y="68" text-anchor="middle" fill="var(--strong)" font-size="11.5" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">ONNX 384-d</text>
+                <text x="391" y="84" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Local embeddings</text>
+
+                <rect x="336" y="114" width="110" height="58" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="391" y="140" text-anchor="middle" fill="var(--strong)" font-size="11.5" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">FTS + RRF</text>
+                <text x="391" y="156" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">Hybrid retrieval</text>
+              </svg>
+              <span class="plate-visual-caption">Fig 02 · Single-source knowledge graph</span>
+            </div>
+            <div class="plate-body">
+              <div class="card-top">
+                <span class="mono">Android · Knowledge</span>
+                <span class="status shipped">Released · v2.0.0</span>
+              </div>
+              <h3>Whisk</h3>
+              <p>A native Android workspace pairing Markdown notes, wikilinks, backlinks and graph views with on-device MiniLM ONNX embeddings, hybrid retrieval and gated MCP tools.</p>
+              <div class="tag-row">
+                <span class="tag">Kotlin</span>
+                <span class="tag">Jetpack Compose</span>
+                <span class="tag">Room</span>
+                <span class="tag">ONNX</span>
+              </div>
+              <div class="plate-actions">
+                <a href="/projects/whisk">Read case study</a>
+                <a class="source-link" href="https://github.com/tirthsaraiya29/Whisk" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
+            </div>
           </article>
-          <article class="principle">
-            <span class="principle-index">02</span>
-            <h3>Make trust explicit</h3>
-            <p>Keep permissions, identity, confirmation and recovery visible in the design. A security claim should describe a specific mechanism, not a reassuring adjective.</p>
-          </article>
-          <article class="principle">
-            <span class="principle-index">03</span>
-            <h3>Verify the outcome</h3>
-            <p>Build for real failure states. A command being sent is not proof that it worked, and a feature being documented is not proof that it is ready.</p>
+
+          <article class="showcase-plate" data-reveal>
+            <div class="plate-visual">
+              <svg viewBox="0 0 460 210" role="img" aria-label="Pico deterministic intent retrieval and outcome verification pipeline">
+                <defs>
+                  <marker id="p-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1l6 3-6 3" fill="none" stroke="#e5a176" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+                <rect x="14" y="72" width="76" height="66" rx="9" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="52" y="101" text-anchor="middle" fill="var(--strong)" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Voice</text>
+                <text x="52" y="118" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="SFMono-Regular,Consolas,monospace">VAD + ASR</text>
+
+                <line x1="92" y1="105" x2="112" y2="105" stroke="#e5a176" stroke-width="1.4" marker-end="url(#p-arr)"/>
+
+                <rect x="114" y="72" width="94" height="66" rx="9" fill="var(--surface)" stroke="var(--line-strong)"/>
+                <text x="161" y="101" text-anchor="middle" fill="var(--strong)" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Ranker</text>
+                <text x="161" y="118" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="SFMono-Regular,Consolas,monospace">Tool retrieval</text>
+
+                <line x1="210" y1="105" x2="230" y2="105" stroke="#e5a176" stroke-width="1.4" marker-end="url(#p-arr)"/>
+
+                <rect x="232" y="72" width="98" height="66" rx="9" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+                <text x="281" y="101" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Policy Gate</text>
+                <text x="281" y="118" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="SFMono-Regular,Consolas,monospace">Confirm digest</text>
+
+                <line x1="332" y1="105" x2="352" y2="105" stroke="#e5a176" stroke-width="1.4" marker-end="url(#p-arr)"/>
+
+                <rect x="354" y="72" width="92" height="66" rx="9" fill="var(--surface)" stroke="var(--status-shipped-border)"/>
+                <text x="400" y="101" text-anchor="middle" fill="var(--status-shipped)" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Verified</text>
+                <text x="400" y="118" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="SFMono-Regular,Consolas,monospace">State checked</text>
+
+                <text x="230" y="176" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="SFMono-Regular,Consolas,monospace">REQUESTED → ACCEPTED → RUNNING → VERIFIED / FAILED</text>
+              </svg>
+              <span class="plate-visual-caption">Fig 03 · Deterministic action lifecycle</span>
+            </div>
+            <div class="plate-body">
+              <div class="card-top">
+                <span class="mono">Rust · Desktop · Voice</span>
+                <span class="status">Active R&amp;D</span>
+              </div>
+              <h3>Pico</h3>
+              <p>A local-first desktop assistant exploring non-generative intent retrieval, session-scoped confirmations and objective outcome verification before reporting success.</p>
+              <div class="tag-row">
+                <span class="tag">Rust</span>
+                <span class="tag">Windows</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Audio</span>
+              </div>
+              <div class="plate-actions">
+                <a href="/projects/pico">Read case study</a>
+                <a class="source-link" href="https://github.com/tirthsaraiya29/Pico" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -217,22 +298,26 @@
     <section class="section">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">Beyond the current releases</p>
-          <h2 class="section-title">Experiments worth following.</h2>
-          <p class="muted-copy">Not every interesting project is a finished product. These are early or evolving pieces of work, labelled that way on purpose.</p>
+          <p class="eyebrow">Index of work</p>
+          <h2 class="section-title">Active studies &amp; historical records.</h2>
+          <p class="muted-copy">Not every project is a finished release. Each entry stays labelled honestly so early architecture and closed proposals never borrow the confidence of shipped software.</p>
         </div>
         <div class="experiment-list">
           <a class="experiment-item" href="/projects/inferra">
-            <span><strong>Inferra</strong><small>Browse the Hugging Face Hub from Android</small></span>
+            <span><strong>Inferra</strong><small>Native Android client for the Hugging Face Hub</small></span>
             <span class="status beta">Beta</span>
           </a>
           <a class="experiment-item" href="/projects/vantor">
-            <span><strong>Vantor</strong><small>A Windows user-mode endpoint-security study</small></span>
-            <span class="status development">In development</span>
+            <span><strong>Vantor</strong><small>Windows user-mode endpoint-security study</small></span>
+            <span class="status">In development</span>
           </a>
           <a class="experiment-item" href="/projects/ditch-dgpu">
-            <span><strong>Ditch dGPU</strong><small>A thin-laptop-first agent and inference architecture</small></span>
-            <span class="status early">Early development</span>
+            <span><strong>Ditch dGPU</strong><small>Thin-laptop local agent &amp; CPU/Vulkan inference design</small></span>
+            <span class="status">Early dev</span>
+          </a>
+          <a class="experiment-item" href="/projects/echo-music-web">
+            <span><strong>Echo Music Web</strong><small>Upstream browser-client &amp; monorepo proposal (PR #911)</small></span>
+            <span class="status">Closed</span>
           </a>
         </div>
       </div>
@@ -275,11 +360,11 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h2 class="section-title">Have a worthwhile problem?</h2>
-          <p class="contact-copy">I’m open to internship conversations, thoughtful collaborations, security reviews and technically challenging projects. A short email with the context is the best place to start.</p>
+          <p class="contact-copy">Open to internship conversations, security reviews, systems collaborations and technically demanding work. A concise email with context is the best place to start.</p>
           <div class="contact-links">
             <a class="button primary" href="mailto:tirthsaraiya29@gmail.com?subject=Engineering%20conversation">Email Tirth</a>
             <button class="copy-email" type="button" data-copy-text="tirthsaraiya29@gmail.com">Copy email</button>
-            <a class="button quiet" href="https://github.com/tirthsaraiya29">GitHub ↗</a>
+            <a class="button" href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
         <aside class="contact-aside">
@@ -287,7 +372,7 @@
           <a href="mailto:tirthsaraiya29@gmail.com">tirthsaraiya29@gmail.com</a>
           <span class="mono">Location</span>
           <strong>India · UTC+5:30</strong>
-          <span class="mono">Current focus</span>
+          <span class="mono">Focus</span>
           <strong>Systems · Security · Local-first</strong>
         </aside>
       </div>
@@ -307,7 +392,7 @@
           <a href="/projects">Work</a>
           <a href="/journal">Notes</a>
           <a href="/about">About</a>
-          <a href="https://github.com/tirthsaraiya29">GitHub ↗</a>
+          <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
         <span>Based in India · Built independently</span>
       </div>

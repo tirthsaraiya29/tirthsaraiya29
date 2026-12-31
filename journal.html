@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Engineering Notes: Tirth Saraiya</title>
   <meta name="description" content="Short engineering notes on operating systems, local-first software, reliability and product design.">
   <meta name="google-site-verification" content="BT4q8o6im2Y1Km2PUnnTQuFCsMK98gJu4Q0GzhEZbo8">
   <meta name="google-site-verification" content="bSAQQXj7Aw_JDY7QFm03J_oLp8rMT_hLzYYuJzyheYM">
   <meta name="msvalidate.01" content="7156CB86643432F6561AB335C6817F7A">
   <meta name="author" content="Tirth Saraiya">
-  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#090a0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="canonical" href="https://tirthsaraiya.vercel.app/journal">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">Tirth Saraiya</span>
-          <span class="brand-note">Independent engineering</span>
+          <span class="brand-note">Systems &amp; software</span>
         </span>
       </a>
       <nav class="nav" data-site-nav data-open="false" aria-label="Main navigation">
@@ -49,11 +49,11 @@
         <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-tools">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <span aria-hidden="true">◐</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
         <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false">
-          <span aria-hidden="true">☰</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -65,7 +65,7 @@
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Notes</span></div>
         <p class="eyebrow">Engineering notebook</p>
         <h1>Notes from the <em>work itself.</em></h1>
-        <p class="lead">Short observations from building software: the boundaries that cause bugs, the trade-offs behind local systems, and the small decisions that make a product more dependable.</p>
+        <p class="lead">Short observations from building software: the boundaries that cause bugs, the trade-offs behind local systems, and the small decisions that make a tool dependable.</p>
         <p class="feed-link"><a href="/rss.xml">Subscribe via RSS ↗</a></p>
       </div>
     </section>
@@ -74,43 +74,43 @@
       <div class="wrap">
         <div class="journal-list">
           <article class="journal-entry" id="windows-service-desktop">
-            <time>Systems thinking</time>
+            <time>01 · Systems thinking</time>
             <div>
               <span class="mono">Process boundaries</span>
               <h2>A Windows service cannot own the desktop</h2>
-              <p>A Windows service runs in a different session from the signed-in user. That matters when software needs both privileged background work and an interactive desktop. Keeping those responsibilities separate introduces another process and an IPC boundary, but it also makes ownership and failure handling explicit. Tether is a practical example of why the distinction matters.</p>
+              <p>A Windows service runs in a different session from the signed-in user. When software needs both privileged background work and an interactive desktop, keeping those responsibilities separate introduces another process and an IPC boundary, but it also makes ownership and failure handling explicit. <a href="/projects/tether">Tether</a> is a practical example.</p>
             </div>
           </article>
 
           <article class="journal-entry" id="model-memory-budget">
-            <time>Local-first AI</time>
+            <time>02 · Local-first AI</time>
             <div>
               <span class="mono">Resource planning</span>
               <h2>A model can fit on disk and fail in memory</h2>
-              <p>Model weights are only the first part of an inference budget. Context length changes KV-cache use; runtime buffers and activations need room; memory bandwidth affects speed; and sustained workloads meet thermal limits. A useful estimate starts with the whole machine, not the model file alone.</p>
+              <p>Model weights are only the first part of an inference budget. Context length changes KV-cache use; runtime buffers and activations need room; memory bandwidth shapes speed; and sustained workloads hit thermal limits. A useful estimate starts with the whole machine, not the file size alone.</p>
             </div>
           </article>
 
           <article class="journal-entry" id="graph-attached-to-notes">
-            <time>Product architecture</time>
+            <time>03 · Architecture</time>
             <div>
               <span class="mono">Knowledge tools</span>
               <h2>Keep the graph attached to the notes</h2>
-              <p>A graph is only useful when it reflects the actual notes and links. Backlinks, graph views and a spatial canvas should navigate the same underlying workspace, rather than creating another copy that can drift out of date. In Whisk, the data model matters as much as the visualisation.</p>
+              <p>A graph is only useful when it reflects the actual notes and links. Backlinks, graph views and a spatial canvas should navigate the same underlying store rather than creating copies that drift out of date. In <a href="/projects/whisk">Whisk</a>, the data model matters as much as the visualisation.</p>
             </div>
           </article>
 
           <article class="journal-entry" id="verify-before-success">
-            <time>Reliability</time>
+            <time>04 · Reliability</time>
             <div>
               <span class="mono">Action lifecycle</span>
               <h2>Don’t report success before verifying it</h2>
-              <p>An assistant that says “done” because it emitted a command has confused intention with outcome. Explicit states such as requested, accepted, running, verified and failed are less theatrical, but much more useful.</p>
+              <p>An assistant that says “done” because it emitted a command has confused intention with outcome. Explicit states (requested, accepted, running, verified and failed) are less theatrical, but far more useful. See <a href="/projects/pico">Pico</a>.</p>
             </div>
           </article>
 
           <article class="journal-entry" id="unfinished-work">
-            <time>Building in public</time>
+            <time>05 · Building in public</time>
             <div>
               <span class="mono">Project maturity</span>
               <h2>Unfinished work is still worth documenting</h2>
@@ -135,7 +135,7 @@
           <a href="/projects">Work</a>
           <a href="/journal">Notes</a>
           <a href="/about">About</a>
-          <a href="https://github.com/tirthsaraiya29">GitHub ↗</a>
+          <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
         <span>Based in India · Built independently</span>
       </div>

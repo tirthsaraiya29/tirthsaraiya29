@@ -1,19 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://tirthsaraiya.vercel.app/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/about</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/journal</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/tether</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/tether/developer</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/whisk</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/whisk/developer</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/pico</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/pico/developer</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/inferra</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/inferra/developer</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/vantor</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/vantor/developer</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/ditch-dgpu</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/echo-music-web</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://tirthsaraiya.vercel.app/projects/echo-music-web/developer</loc><lastmod>2027-01-01</lastmod></url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tirthsaraiya.vercel.app/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/about</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/journal</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/tether</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/tether/developer</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/whisk</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/whisk/developer</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/pico</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/pico/developer</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/inferra</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/inferra/developer</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/vantor</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/vantor/developer</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/ditch-dgpu</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/echo-music-web</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tirthsaraiya.vercel.app/projects/echo-music-web/developer</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

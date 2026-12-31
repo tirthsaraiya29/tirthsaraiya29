@@ -15,7 +15,7 @@ Tirth Saraiya is a student software developer whose public work focuses on syste
 
 - [Home](https://tirthsaraiya.vercel.app/): Introduction, selected projects and contact details.
 - [About](https://tirthsaraiya.vercel.app/about): Background, interests and working approach.
-- [Selected projects](https://tirthsaraiya.vercel.app/projects): Public project catalogue with status labels and source links.
+- [Selected projects](https://tirthsaraiya.vercel.app/projects): Public project catalogue with status filters and source links.
 - [Engineering notes](https://tirthsaraiya.vercel.app/journal): Notes on systems, local software and reliability.
 - [RSS feed](https://tirthsaraiya.vercel.app/rss.xml): Subscribe to engineering notes.
 - [Contact](https://tirthsaraiya.vercel.app/#contact): Internship, collaboration and engineering enquiries.
@@ -24,7 +24,7 @@ Tirth Saraiya is a student software developer whose public work focuses on syste
 
 - [Tether](https://tirthsaraiya.vercel.app/projects/tether): Android-backed trust and workstation integration for Windows and Linux. Latest published release checked: v2.0.1.
 - [Whisk](https://tirthsaraiya.vercel.app/projects/whisk): Native Android knowledge workspace with Markdown, graph views, local embeddings and AI/tool integrations. Latest published release checked: v2.0.0.
-- [Pico](https://github.com/tirthsaraiya29/Pico): Rust desktop assistant under active development, focused on voice workflows and controlled native actions.
+- [Pico](https://tirthsaraiya.vercel.app/projects/pico): Rust desktop assistant under active development, focused on voice workflows and controlled native actions.
 - [Inferra](https://tirthsaraiya.vercel.app/projects/inferra): Beta Android client for discovering, inspecting and downloading Hugging Face Hub repositories.
 - [Vantor](https://tirthsaraiya.vercel.app/projects/vantor): Windows user-mode endpoint-security engineering project in development; not a certified antivirus product.
 - [Ditch dGPU](https://tirthsaraiya.vercel.app/projects/ditch-dgpu): Early architecture project for a thin-laptop-first agent system and custom inference engine.

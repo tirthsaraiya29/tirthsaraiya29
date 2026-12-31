@@ -1,14 +1,134 @@
-<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Whisk — Android Knowledge Workspace</title><meta name="description" content="Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools."><meta name="google-site-verification" content="BT4q8o6im2Y1Km2PUnnTQuFCsMK98gJu4Q0GzhEZbo8">
-<meta name="google-site-verification" content="bSAQQXj7Aw_JDY7QFm03J_oLp8rMT_hLzYYuJzyheYM">
-<meta name="msvalidate.01" content="7156CB86643432F6561AB335C6817F7A">
-<meta name="author" content="Tirth Saraiya"><meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111613" media="(prefers-color-scheme: dark)">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="canonical" href="https://tirthsaraiya.vercel.app/projects/whisk"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script><meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Tirth Saraiya"><meta property="og:title" content="Whisk — Android Knowledge Workspace"><meta property="og:description" content="Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools."><meta property="og:url" content="https://tirthsaraiya.vercel.app/projects/whisk"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Whisk — Android Knowledge Workspace"><meta name="twitter:description" content="Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tirthsaraiya.vercel.app/#person","name":"Tirth Saraiya","alternateName":"tirthsaraiya29","url":"https://tirthsaraiya.vercel.app/about","description":"Student software developer in India working across systems engineering, security, Android and local-first software.","sameAs":["https://github.com/tirthsaraiya29","https://www.instagram.com/tirth_saraiya"]},{"@type":"WebSite","@id":"https://tirthsaraiya.vercel.app/#website","url":"https://tirthsaraiya.vercel.app/","name":"Tirth Saraiya","publisher":{"@id":"https://tirthsaraiya.vercel.app/#person"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://tirthsaraiya.vercel.app/projects/whisk#page","url":"https://tirthsaraiya.vercel.app/projects/whisk","name":"Whisk — Android Knowledge Workspace","description":"Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools.","dateModified":"2027-01-01","isPartOf":{"@id":"https://tirthsaraiya.vercel.app/#website"},"about":{"@id":"https://tirthsaraiya.vercel.app/#person"},"inLanguage":"en-IN"}]}</script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="/"><span class="brand-mark"></span><span><span class="brand-name">Tirth Saraiya</span><span class="brand-note">Independent software engineering</span></span></a>
-<nav class="nav" data-site-nav data-open="false" aria-label="Main navigation"><a href="/" data-nav-link>Home</a><a href="/projects" data-nav-link>Work</a><a href="/journal" data-nav-link>Notes</a><a href="/about" data-nav-link>About</a><a class="nav-contact" href="/#contact">Contact →</a><a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
-<div class="header-tools"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">◐</button><button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false">☰</button></div></div></header><main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects">Work</a><span>/</span><span>Whisk</span></div><p class="eyebrow">Android · Knowledge workspace</p><h1>Whisk</h1><p class="lead">A native Android workspace for notes, connected ideas and developer workflows. Whisk brings Markdown editing, backlinks, graph views and AI-assisted tools into one place while keeping the underlying knowledge store local.</p><div class="actions"><a class="button primary" href="https://github.com/tirthsaraiya29/Whisk">View source repository ↗</a><a class="button quiet" href="/projects/whisk/developer">Developer notes</a><a class="button quiet" href="https://github.com/tirthsaraiya29/Whisk/releases/tag/v2.0.0">v2.0.0 release ↗</a></div></div></section><section class="section"><div class="wrap"><div class="case-meta"><div><dt>Latest published release</dt><dd>v2.0.0 · 21 Dec 2026</dd></div><div><dt>Platform</dt><dd>Android · min API 26</dd></div><div><dt>Stack</dt><dd>Kotlin · Jetpack Compose · Room</dd></div></div><div class="prose">
-<h2>The problem</h2><p>Notes, project context, research and developer tools often end up scattered across separate apps. Whisk explores a connected workspace on Android, where ordinary notes remain useful on their own and richer views help people navigate relationships between them.</p>
-<h2>What it brings together</h2><ul><li>Markdown editing with rendered previews and code blocks.</li><li>Wikilinks, backlinks, note graphs and a spatial canvas.</li><li>Vault-scoped organisation and local persistence through Room.</li><li>Local and hosted model integrations, with context assembled from the active workspace.</li><li>A GitHub explorer and MCP client with approval controls for write-capable tools.</li></ul>
-<h2>Local search and retrieval</h2><p>The repository includes an on-device embedding path built around a 384-dimensional MiniLM ONNX model, a WordPiece tokenizer and ONNX Runtime. Its hybrid retrieval implementation combines full-text search with vector similarity using Reciprocal Rank Fusion. The active-vault filter is part of the retrieval path, and repository tests cover model initialisation, embedding dimensions and normalisation, and relative semantic similarity.</p>
-<h2>Status and limits</h2><p>Whisk v2.0.0 is the latest published GitHub release verified for this portfolio update. The repository’s current application version may move ahead of its published release tag. Local model behaviour depends on device capability and runtime; “local-first” does not mean every AI feature is available offline.</p>
-</div><p class="evidence-stamp">References: <a href="https://github.com/tirthsaraiya29/Whisk">source repository ↗</a> · <a href="https://github.com/tirthsaraiya29/Whisk/releases/tag/v2.0.0">v2.0.0 release ↗</a></p></div></section></main><footer class="site-footer"><div class="wrap footer-inner"><div class="footer-contact"><a class="footer-brand" href="/">Tirth Saraiya</a><p>Independent projects across systems, security, Android and local-first software.</p><a class="footer-email" href="mailto:tirthsaraiya29@gmail.com?subject=Engineering%20conversation">Start a conversation ↗</a></div><div class="footer-meta"><span>© <span data-year>2027</span> Tirth Saraiya</span><div class="footer-links"><a href="/projects">Work</a><a href="/journal">Notes</a><a href="/about">About</a><a href="https://github.com/tirthsaraiya29">GitHub ↗</a></div><span>Based in India · Built independently</span></div></div></footer></body></html>
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Whisk: Case Study | Tirth Saraiya</title>
+  <meta name="description" content="Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools.">
+  <meta name="google-site-verification" content="BT4q8o6im2Y1Km2PUnnTQuFCsMK98gJu4Q0GzhEZbo8">
+  <meta name="google-site-verification" content="bSAQQXj7Aw_JDY7QFm03J_oLp8rMT_hLzYYuJzyheYM">
+  <meta name="msvalidate.01" content="7156CB86643432F6561AB335C6817F7A">
+  <meta name="author" content="Tirth Saraiya">
+  <meta name="theme-color" content="#090a0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://tirthsaraiya.vercel.app/projects/whisk">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Tirth Saraiya">
+  <meta property="og:title" content="Whisk: Case Study | Tirth Saraiya">
+  <meta property="og:description" content="Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools.">
+  <meta property="og:url" content="https://tirthsaraiya.vercel.app/projects/whisk">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Whisk: Case Study | Tirth Saraiya">
+  <meta name="twitter:description" content="Whisk is a native Android workspace for Markdown notes, connected ideas, graph views and local and hosted AI tools.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tirthsaraiya.vercel.app/#person","name":"Tirth Saraiya","alternateName":"tirthsaraiya29","url":"https://tirthsaraiya.vercel.app/about","sameAs":["https://github.com/tirthsaraiya29","https://www.instagram.com/tirth_saraiya"]},{"@type":"WebSite","@id":"https://tirthsaraiya.vercel.app/#website","url":"https://tirthsaraiya.vercel.app/","name":"Tirth Saraiya","publisher":{"@id":"https://tirthsaraiya.vercel.app/#person"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://tirthsaraiya.vercel.app/projects/whisk#page","url":"https://tirthsaraiya.vercel.app/projects/whisk","name":"Whisk: Case Study | Tirth Saraiya","dateModified":"2027-01-01","isPartOf":{"@id":"https://tirthsaraiya.vercel.app/#website"},"about":{"@id":"https://tirthsaraiya.vercel.app/#person"},"inLanguage":"en-IN"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Tirth Saraiya</span>
+          <span class="brand-note">Systems &amp; software</span>
+        </span>
+      </a>
+      <nav class="nav" data-site-nav data-open="false" aria-label="Main navigation">
+        <a href="/" data-nav-link>Home</a>
+        <a href="/projects" data-nav-link>Work</a>
+        <a href="/journal" data-nav-link>Notes</a>
+        <a href="/about" data-nav-link>About</a>
+        <a class="nav-contact" href="/#contact">Contact</a>
+        <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects">Work</a><span>/</span><span>Whisk</span></div>
+        <p class="eyebrow">Android · Knowledge workspace</p>
+        <h1>Whisk</h1>
+        <p class="lead">A native Android workspace for notes, connected ideas and developer workflows. Whisk brings Markdown editing, backlinks, graph views and AI-assisted tools into one place while keeping the underlying knowledge store local.</p>
+        <div class="actions">
+          <a class="button primary" href="/projects/whisk/developer">Read developer notes</a>
+          <a class="button" href="https://github.com/tirthsaraiya29/Whisk" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          <a class="button" href="https://github.com/tirthsaraiya29/Whisk/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">v2.0.0 release ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <dl class="case-meta">
+          <div><dt>Latest published release</dt><dd>v2.0.0 · 21 Dec 2026</dd></div>
+          <div><dt>Platform</dt><dd>Android · min API 26</dd></div>
+          <div><dt>Stack</dt><dd>Kotlin · Jetpack Compose · Room</dd></div>
+        </dl>
+
+        <div class="prose">
+          <h2>The problem</h2>
+          <p>Notes, project context, research and developer tools often end up scattered across separate apps. Whisk explores a connected workspace on Android, where ordinary notes remain useful on their own and richer views help people navigate relationships between them.</p>
+
+          <h2>What it brings together</h2>
+          <ul>
+            <li>Markdown editing with rendered previews and code blocks.</li>
+            <li>Wikilinks, backlinks, note graphs and a spatial canvas.</li>
+            <li>Vault-scoped organisation and local persistence through Room.</li>
+            <li>Local and hosted model integrations, with context assembled from the active workspace.</li>
+            <li>A GitHub explorer and MCP client with approval controls for write-capable tools.</li>
+          </ul>
+
+          <h2>Local search and retrieval</h2>
+          <p>The repository includes an on-device embedding path built around a 384-dimensional MiniLM ONNX model, a WordPiece tokenizer and ONNX Runtime. Its hybrid retrieval implementation combines full-text search with vector similarity using Reciprocal Rank Fusion. The active-vault filter is part of the retrieval path, and repository tests cover model initialisation, embedding dimensions and normalisation, and relative semantic similarity.</p>
+
+          <div class="callout"><strong>Status and limits.</strong> Whisk v2.0.0 is the latest published GitHub release verified for this portfolio update. The repository’s current application version may move ahead of its published release tag. Local model behaviour depends on device capability and runtime; “local-first” does not mean every AI feature is available offline.</div>
+
+          <p class="evidence-stamp">References: <a href="https://github.com/tirthsaraiya29/Whisk" target="_blank" rel="noopener noreferrer">source repository ↗</a> · <a href="https://github.com/tirthsaraiya29/Whisk/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">v2.0.0 release ↗</a></p>
+
+          <div class="actions">
+            <a class="button primary" href="/projects/whisk/developer">Read developer notes</a>
+            <a class="button" href="/projects">Back to Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-contact">
+        <a class="footer-brand" href="/">Tirth Saraiya</a>
+        <p>Independent projects across systems, security, Android and local-first software.</p>
+        <a class="footer-email" href="mailto:tirthsaraiya29@gmail.com?subject=Engineering%20conversation">Start a conversation</a>
+      </div>
+      <div class="footer-meta">
+        <span>© <span data-year>2027</span> Tirth Saraiya</span>
+        <div class="footer-links">
+          <a href="/projects">Work</a>
+          <a href="/journal">Notes</a>
+          <a href="/about">About</a>
+          <a href="https://github.com/tirthsaraiya29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <span>Based in India · Built independently</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
