@@ -20,3 +20,29 @@ main{min-height:62vh}.eyebrow,.mono,.section-kicker{font:10px/1.55 var(--mono);l
 @media(max-width:850px){.header-inner{min-height:68px;gap:10px}.menu-toggle{display:grid}.nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px var(--gutter);background:var(--bg);border-bottom:1px solid var(--line)}.nav[data-open="true"]{display:flex}.nav a{padding:12px 4px}.hero-grid,.split{grid-template-columns:1fr;gap:30px}.hero-side{padding:22px 0 0;border-top:1px solid var(--line);border-left:0}.grid-3,.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-layout{grid-template-columns:1fr;gap:23px}.doc-nav{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 13px;padding:10px 0;border-right:0;border-bottom:1px solid var(--line)}.contact-plate{grid-template-columns:1fr}.contact-aside{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}.contact-aside .mono{margin-top:0}}
 @media(max-width:620px){.hero{padding-top:58px}.hero h1{font-size:clamp(48px,13vw,68px)}.section{padding:62px 0}.section-head{align-items:flex-start;flex-direction:column;gap:13px}.grid-2,.grid-3,.notes-grid,.project-list{grid-template-columns:1fr}.project-card{min-height:0}.case-meta{grid-template-columns:1fr}.journal-entry{grid-template-columns:1fr;gap:8px}.history-card{grid-template-columns:1fr}.history-meta{padding-top:17px;border-top:1px solid var(--line)}.contact-aside{grid-template-columns:1fr}.doc-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-inner{align-items:flex-start;flex-direction:column}.footer-meta{text-align:left}.footer-links{justify-content:flex-start}.page-hero{padding-top:52px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Shared case-study components */
+.nav .nav-contact{color:var(--accent);font-weight:650}
+.case-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0 0 26px}
+.case-facts>div{min-width:0;padding:12px 0;border-top:1px solid var(--line)}
+.case-facts dt{color:var(--muted);font:9px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.case-facts dd{margin:5px 0 0;color:var(--strong);font-size:13px;line-height:1.65}
+.case-facts a{color:var(--accent)}
+.flow-figure{margin:28px 0 32px}
+.flow-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.flow-track.flow-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow-step{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:126px;padding:15px 13px;border:1px solid var(--line);border-top:2px solid var(--accent);background:var(--surface)}
+.flow-index{color:var(--accent);font:10px var(--mono);letter-spacing:.1em}
+.flow-step strong{color:var(--strong);font:17px/1.2 var(--serif);font-weight:400}
+.flow-step small{color:var(--muted);font-size:11px;line-height:1.55}
+.flow-figure figcaption{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7}
+.callout{margin:24px 0;padding:17px 19px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13px;line-height:1.8}
+.callout strong{color:var(--strong)}
+.footer-invitation{max-width:440px;margin:9px 0 12px;color:var(--muted);font-size:12px;line-height:1.7}
+.footer-meta a{color:var(--muted);text-decoration:none}
+.footer-meta a:hover{color:var(--accent)}
+.verified-node{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--green);vertical-align:middle}
+.claims-legend{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}
+hr.rule{height:1px;margin:32px 0;border:0;background:var(--line)}
+@media(max-width:850px){.flow-track,.flow-track.flow-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.case-facts{grid-template-columns:1fr}.flow-track,.flow-track.flow-5{grid-template-columns:1fr}.flow-step{min-height:0}}
