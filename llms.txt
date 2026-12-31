@@ -29,9 +29,9 @@ Tirth Saraiya is a student software developer interested in systems programming,
 - [Revenge](https://github.com/tirthsaraiya29/Revenge): Independent Android music player for YouTube Music and local audio, with offline playback, synchronized lyrics and audio effects.
 - [Whisk](https://tirthsaraiya.vercel.app/projects/whisk): Android-native knowledge workspace and developer tooling.
 - [Vantor](https://tirthsaraiya.vercel.app/projects/vantor): Windows endpoint-security engineering project.
-- [Inferra](https://tirthsaraiya.vercel.app/projects/inferra): Hardware-aware local AI model-fit estimation.
-- [Ditch dGPU](https://github.com/tirthsaraiya29/ditch-dgpu): Research into thin-laptop inference and custom CPU/Vulkan execution paths.
-- [Echo Web](https://tirthsaraiya.vercel.app/projects/echo-music-web): Browser-native music client contribution in the Echo Music monorepo.
+- [Inferra](https://tirthsaraiya.vercel.app/projects/inferra): Native Android client for Hugging Face model, dataset and Space discovery, repository inspection and downloads.
+- [Ditch dGPU](https://tirthsaraiya.vercel.app/projects/ditch-dgpu): Early-stage thin-laptop-first agent environment and custom inference-engine project.
+- [Echo Music Web](https://tirthsaraiya.vercel.app/projects/echo-music-web): Browser-native music client developed in a public fork; upstream PR #911 was closed without being merged.
 
 ## Technical documentation
 
