@@ -1,0 +1,13 @@
+# Local serving and temporary files
+.local-serve/
+serve_lan.py
+serve.py
+*.pid
+*.log
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
