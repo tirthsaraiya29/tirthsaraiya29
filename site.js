@@ -26,279 +26,348 @@
     }
   }
 
-  // The SVG filter is applied to an inert visual copy of the page, not to
-  // backdrop-filter. This avoids browser-specific backdrop displacement limits.
-  function ensureRefractionFilter() {
-    if (document.getElementById("lg-svg-defs")) return;
-    var ns = "http://www.w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("id", "lg-svg-defs");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("width", "0");
-    svg.setAttribute("height", "0");
-    svg.style.position = "fixed";
-    svg.style.left = "0";
-    svg.style.top = "0";
-    svg.style.width = "0";
-    svg.style.height = "0";
-    svg.style.overflow = "hidden";
-    svg.style.pointerEvents = "none";
-
-    var defs = document.createElementNS(ns, "defs");
-    var filter = document.createElementNS(ns, "filter");
-    filter.setAttribute("id", "lg-refract");
-    filter.setAttribute("filterUnits", "userSpaceOnUse");
-    filter.setAttribute("primitiveUnits", "userSpaceOnUse");
-    filter.setAttribute("x", "0");
-    filter.setAttribute("y", "0");
-    filter.setAttribute("width", "100%");
-    filter.setAttribute("height", "100%");
-    filter.setAttribute("color-interpolation-filters", "sRGB");
-
-    var map = document.createElementNS(ns, "feImage");
-    map.setAttribute("id", "lg-displacement-map");
-    map.setAttribute("x", "0");
-    map.setAttribute("y", "0");
-    map.setAttribute("width", "1");
-    map.setAttribute("height", "1");
-    map.setAttribute("preserveAspectRatio", "none");
-    map.setAttribute("result", "lensMap");
-
-    var displace = document.createElementNS(ns, "feDisplacementMap");
-    displace.setAttribute("in", "SourceGraphic");
-    displace.setAttribute("in2", "lensMap");
-    displace.setAttribute("scale", "44");
-    displace.setAttribute("xChannelSelector", "R");
-    displace.setAttribute("yChannelSelector", "G");
-
-    filter.appendChild(map);
-    filter.appendChild(displace);
-    defs.appendChild(filter);
-    svg.appendChild(defs);
-    document.body.appendChild(svg);
+  function isChromiumEngine() {
+    var ua = navigator.userAgent || "";
+    var iosWebKit = /\b(CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo)\b/i.test(ua) ||
+      (/\b(iPhone|iPad|iPod)\b/i.test(ua) && /AppleWebKit/i.test(ua));
+    if (iosWebKit) return false;
+    var brands = navigator.userAgentData && navigator.userAgentData.brands;
+    if (brands && brands.some(function (brand) { return /^(Chromium|Google Chrome|Microsoft Edge|Opera)$/i.test(brand.brand); })) return true;
+    return /(?:Chrome|Chromium|Edg|OPR|SamsungBrowser)\//i.test(ua);
   }
 
-  function initLiquidGlassRefraction(header, shell) {
-    var main = document.querySelector("main");
-    if (!header || !shell || !main || !document.createElement("canvas").getContext) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+  function roundedRectDistance(x, y, width, height, radius) {
+    var qx = Math.abs(x - width / 2) - (width / 2 - radius);
+    var qy = Math.abs(y - height / 2) - (height / 2 - radius);
+    var ox = Math.max(qx, 0);
+    var oy = Math.max(qy, 0);
+    return Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - radius;
+  }
 
-    var stage = document.createElement("div");
-    stage.className = "lg-refraction-stage";
-    stage.setAttribute("aria-hidden", "true");
-    stage.inert = true;
+  function initSpringIndicator(container, selector, activeSelector) {
+    if (!container || reducedMotion || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var items = Array.prototype.slice.call(container.querySelectorAll(selector));
+    if (!items.length) return;
+    var indicator = document.createElement("span");
+    indicator.className = "glass-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    container.insertBefore(indicator, container.firstChild);
 
-    var scene = document.createElement("div");
-    scene.className = "lg-refraction-scene";
-    scene.inert = true;
-    stage.appendChild(scene);
-    document.body.appendChild(stage);
+    var current = { x: 0, y: 0, width: 0, height: 0, vx: 0, vy: 0, vw: 0, vh: 0 };
+    var target = { x: 0, y: 0, width: 0, height: 0 };
+    var frame = 0;
+    var lastTime = 0;
+    var hovered = null;
+    var ready = false;
 
-    var filter = document.getElementById("lg-refract");
-    var mapNode = document.getElementById("lg-displacement-map");
-    if (!filter || !mapNode) {
-      stage.remove();
-      return;
+    function activeItem() { return container.querySelector(activeSelector) || items[0]; }
+    function measure(item, snap) {
+      if (!item) return;
+      window.requestAnimationFrame(function () {
+        var parent = container.getBoundingClientRect();
+        var rect = item.getBoundingClientRect();
+        if (!parent.width || !rect.width || !rect.height) return;
+        target.x = rect.left - parent.left + container.scrollLeft;
+        target.y = rect.top - parent.top + container.scrollTop;
+        target.width = rect.width;
+        target.height = rect.height;
+        if (!ready || snap) {
+          current.x = target.x; current.y = target.y;
+          current.width = target.width; current.height = target.height;
+          current.vx = current.vy = current.vw = current.vh = 0;
+          ready = true;
+          render();
+        } else if (!frame) {
+          lastTime = 0;
+          frame = window.requestAnimationFrame(step);
+        }
+      });
     }
-    stage.style.filter = "url(#lg-refract)";
-
-    var footer = document.querySelector(".site-footer");
-    var rebuildQueued = false;
-    var lastMapKey = "";
-
-    function roundedRectDistance(x, y, rect, radius) {
-      var qx = Math.abs(x - (rect.left + rect.width / 2)) - (rect.width / 2 - radius);
-      var qy = Math.abs(y - (rect.top + rect.height / 2)) - (rect.height / 2 - radius);
-      var outsideX = Math.max(qx, 0);
-      var outsideY = Math.max(qy, 0);
-      return Math.hypot(outsideX, outsideY) + Math.min(Math.max(qx, qy), 0) - radius;
+    function render() {
+      indicator.style.width = Math.max(0, current.width) + "px";
+      indicator.style.height = Math.max(0, current.height) + "px";
+      indicator.style.transform = "translate3d(" + current.x.toFixed(2) + "px," + current.y.toFixed(2) + "px,0)";
     }
-
-    function updateDisplacementMap(rect, viewportWidth, viewportHeight) {
-      var width = Math.max(1, Math.ceil(viewportWidth));
-      var height = Math.max(1, Math.ceil(viewportHeight));
-      var radius = Math.min(rect.height / 2, rect.width / 2);
-      var mapKey = [width, height, rect.left.toFixed(1), rect.top.toFixed(1), rect.width.toFixed(1), rect.height.toFixed(1)].join(":");
-      if (mapKey === lastMapKey) return;
-      lastMapKey = mapKey;
-
-      var canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      var context = canvas.getContext("2d");
-      if (!context) return;
-      var pixels = context.createImageData(width, height);
-      var data = pixels.data;
-      for (var p = 0; p < data.length; p += 4) {
-        data[p] = 128;
-        data[p + 1] = 128;
-        data[p + 2] = 128;
-        data[p + 3] = 255;
+    function step(now) {
+      var delta = lastTime ? Math.min(.032, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      [["x","vx"],["y","vy"],["width","vw"],["height","vh"]].forEach(function (pair) {
+        var key = pair[0], velocity = pair[1];
+        current[velocity] += ((target[key] - current[key]) * 245 - current[velocity] * 27) * delta;
+        current[key] += current[velocity] * delta;
+      });
+      render();
+      if (Math.abs(target.x-current.x)+Math.abs(target.y-current.y)+Math.abs(target.width-current.width)+Math.abs(target.height-current.height) < .3 &&
+          Math.abs(current.vx)+Math.abs(current.vy)+Math.abs(current.vw)+Math.abs(current.vh) < .4) {
+        current.x=target.x; current.y=target.y; current.width=target.width; current.height=target.height;
+        current.vx=current.vy=current.vw=current.vh=0;
+        render(); frame=0; lastTime=0; return;
       }
+      frame = window.requestAnimationFrame(step);
+    }
+    function findItem(node) {
+      var item = node && node.closest ? node.closest(selector) : null;
+      return item && container.contains(item) ? item : null;
+    }
+    container.addEventListener("pointerover", function (event) {
+      var item = findItem(event.target);
+      if (item && item !== hovered) { hovered = item; measure(item, false); }
+    });
+    container.addEventListener("pointerleave", function () { hovered=null; measure(activeItem(), false); });
+    container.addEventListener("focusin", function (event) { var item=findItem(event.target); if(item) measure(item,false); });
+    container.addEventListener("focusout", function (event) { if(!container.contains(event.relatedTarget)) measure(activeItem(),false); });
+    if ("ResizeObserver" in window) {
+      var observer = new ResizeObserver(function () { measure(hovered || activeItem(), true); });
+      observer.observe(container);
+      items.forEach(function (item) { observer.observe(item); });
+    } else {
+      window.addEventListener("resize", function () { measure(hovered || activeItem(), true); }, { passive:true });
+    }
+    measure(activeItem(), true);
+  }
 
-      var band = Math.max(10, Math.min(24, rect.height * 0.32));
-      var reach = band * 3;
-      var left = Math.max(1, Math.floor(rect.left - reach));
-      var right = Math.min(width - 1, Math.ceil(rect.right + reach));
-      var top = Math.max(1, Math.floor(rect.top - reach));
-      var bottom = Math.min(height - 1, Math.ceil(rect.bottom + reach));
-      var scale = 44;
-      var amplitude = Math.min(13, Math.max(7, rect.height * 0.17));
+  function initLiquidGlass() {
+    var groups = [
+      [".header-inner, .nav, .button, .theme-toggle, .menu-toggle, .filter-btn, .code-copy-btn, .doc-nav a, .copy-email", "clear"],
+      [".hero-plate, .showcase-plate, .card, .contact-plate, .history-card, .profile-facts, .site-footer, .diagram-figure, .flow-step, .case-meta > div, .case-facts > div", "regular"],
+      [".prose, .doc-content, .journal-entry, .callout, .doc-callout, .code-plate, .filter-empty, .tag, .status, .evidence-stamp, .claims-legend, .plate-visual, .card-visual", "reading"]
+    ];
+    var surfaces = [];
+    groups.forEach(function (group) {
+      document.querySelectorAll(group[0]).forEach(function (element) {
+        if (surfaces.indexOf(element) !== -1) return;
+        surfaces.push(element);
+        element.setAttribute("data-glass", group[1]);
+      });
+    });
 
-      for (var y = top; y < bottom; y++) {
-        for (var x = left; x < right; x++) {
-          var distance = roundedRectDistance(x, y, rect, radius);
-          if (distance > 0 || distance < -reach) continue;
-          var dx = roundedRectDistance(x + 1, y, rect, radius) - roundedRectDistance(x - 1, y, rect, radius);
-          var dy = roundedRectDistance(x, y + 1, rect, radius) - roundedRectDistance(x, y - 1, rect, radius);
-          var length = Math.hypot(dx, dy) || 1;
-          var strength = Math.exp(distance / band);
-          var offsetX = (-dx / length) * amplitude * strength;
-          var offsetY = (-dy / length) * amplitude * strength;
-          var index = (y * width + x) * 4;
-          data[index] = Math.max(0, Math.min(255, 128 + offsetX / scale * 255));
-          data[index + 1] = Math.max(0, Math.min(255, 128 + offsetY / scale * 255));
+    surfaces.forEach(function (element) {
+      var ancestor = element.parentElement;
+      while (ancestor && ancestor !== document.body) {
+        if (ancestor.hasAttribute("data-glass")) {
+          element.setAttribute("data-glass-nested", "true");
+          break;
+        }
+        ancestor = ancestor.parentElement;
+      }
+    });
+
+    var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (finePointer && !reducedMotion) {
+      document.querySelectorAll(".header-inner, .button, .filter-btn, .theme-toggle, .menu-toggle").forEach(function (element) {
+        var pending = null;
+        var frame = 0;
+        element.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          pending = { x:event.clientX, y:event.clientY };
+          if (frame) return;
+          frame = window.requestAnimationFrame(function () {
+            frame = 0;
+            if (!pending) return;
+            var rect = element.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var x = Math.max(0, Math.min(100, (pending.x - rect.left) / rect.width * 100));
+            var y = Math.max(0, Math.min(100, (pending.y - rect.top) / rect.height * 100));
+            element.style.setProperty("--glass-x", x.toFixed(1) + "%");
+            element.style.setProperty("--glass-y", y.toFixed(1) + "%");
+          });
+        }, { passive:true });
+        element.addEventListener("pointerleave", function () {
+          pending = null;
+          element.style.removeProperty("--glass-x");
+          element.style.removeProperty("--glass-y");
+        }, { passive:true });
+      });
+    }
+
+    var reducedTransparency = window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
+    var highContrast = window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches;
+    var forcedColors = window.matchMedia && window.matchMedia("(forced-colors: active)").matches;
+    var chromium = isChromiumEngine();
+    var supportsFilterUrl = Boolean(window.CSS && window.CSS.supports &&
+      (window.CSS.supports("backdrop-filter", "url(#liquid-glass-test)") ||
+       window.CSS.supports("-webkit-backdrop-filter", "url(#liquid-glass-test)")));
+    var liveAllowed = chromium && supportsFilterUrl && !reducedTransparency && !highContrast && !forcedColors &&
+      !reducedMotion && Boolean(document.createElement("canvas").getContext);
+    root.setAttribute("data-glass-engine", liveAllowed ? "chromium-refraction" : (chromium ? "chromium-frost" : "frosted-fallback"));
+    if (!liveAllowed) return;
+
+    var definitions = document.getElementById("liquid-glass-definitions");
+    var namespace = "http://www.w3.org/2000/svg";
+    if (!definitions) {
+      var svg = document.createElementNS(namespace, "svg");
+      svg.id = "liquid-glass-definitions";
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("width", "0");
+      svg.setAttribute("height", "0");
+      svg.style.position = "absolute";
+      svg.style.width = "0";
+      svg.style.height = "0";
+      svg.style.overflow = "hidden";
+      svg.style.pointerEvents = "none";
+      definitions = document.createElementNS(namespace, "defs");
+      svg.appendChild(definitions);
+      document.body.appendChild(svg);
+    }
+
+    var cache = new Map();
+    var sequence = 0;
+    var frame = 0;
+    var pending = new Set();
+
+    function append(parent, tag, attrs) {
+      var node = document.createElementNS(namespace, tag);
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+      parent.appendChild(node);
+      return node;
+    }
+    function makeMap(width, height, radius) {
+      var scale = Math.min(1, 640 / Math.max(width, height), Math.sqrt(180000 / Math.max(1, width * height)));
+      var mapWidth = Math.max(1, Math.ceil(width * scale));
+      var mapHeight = Math.max(1, Math.ceil(height * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = mapWidth; canvas.height = mapHeight;
+      var context = canvas.getContext("2d", { alpha:true, willReadFrequently:true });
+      if (!context) return null;
+      var image = context.createImageData(mapWidth, mapHeight);
+      var pixels = image.data;
+      var band = Math.max(5, Math.min(20, Math.min(width,height) * .28));
+      for (var y=0; y<mapHeight; y++) {
+        for (var x=0; x<mapWidth; x++) {
+          var px=(x+.5)/scale, py=(y+.5)/scale;
+          var distance=roundedRectDistance(px,py,width,height,radius);
+          var red=128, green=128;
+          if (distance<=0 && distance>=-band) {
+            var dx=roundedRectDistance(px+1,py,width,height,radius)-roundedRectDistance(px-1,py,width,height,radius);
+            var dy=roundedRectDistance(px,py+1,width,height,radius)-roundedRectDistance(px,py-1,width,height,radius);
+            var length=Math.hypot(dx,dy)||1;
+            var amount=50*Math.exp(distance/Math.max(1,band))*(.78+.22*Math.min(1,1+distance/(band*1.3)));
+            red=Math.max(0,Math.min(255,128-(dx/length)*amount));
+            green=Math.max(0,Math.min(255,128-(dy/length)*amount));
+          }
+          var index=(y*mapWidth+x)*4;
+          pixels[index]=red; pixels[index+1]=green; pixels[index+2]=128; pixels[index+3]=255;
         }
       }
-
-      context.putImageData(pixels, 0, 0);
-      var source = canvas.toDataURL("image/png");
-      mapNode.setAttribute("width", String(width));
-      mapNode.setAttribute("height", String(height));
-      mapNode.setAttribute("href", source);
-      mapNode.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", source);
-
-      var margin = 30;
-      filter.setAttribute("x", String(Math.max(0, rect.left - margin)));
-      filter.setAttribute("y", String(Math.max(0, rect.top - margin)));
-      filter.setAttribute("width", String(Math.min(width, rect.right + margin) - Math.max(0, rect.left - margin)));
-      filter.setAttribute("height", String(Math.min(height, rect.bottom + margin) - Math.max(0, rect.top - margin)));
+      context.putImageData(image,0,0);
+      return canvas.toDataURL("image/png");
+    }
+    function getFilter(width,height,radius) {
+      var key=Math.round(width)+"x"+Math.round(height)+"r"+Math.round(radius*10)/10;
+      if(cache.has(key)) return cache.get(key);
+      var source=makeMap(width,height,radius);
+      if(!source) return null;
+      var id="lg-lens-"+(sequence++);
+      var filter=append(definitions,"filter",{
+        id:id,filterUnits:"userSpaceOnUse",primitiveUnits:"userSpaceOnUse",
+        x:"-14",y:"-14",width:String(width+28),height:String(height+28),
+        "color-interpolation-filters":"sRGB"
+      });
+      var image=append(filter,"feImage",{x:"0",y:"0",width:String(width),height:String(height),preserveAspectRatio:"none",result:"lens-map"});
+      image.setAttribute("href",source);
+      image.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",source);
+      var channels=[
+        ["41","red-bend","R"],
+        ["37","green-bend","G"],
+        ["44","blue-bend","B"]
+      ];
+      var outputs=[];
+      channels.forEach(function (channel,index) {
+        var displaced=append(filter,"feDisplacementMap",{
+          in:"SourceGraphic",in2:"lens-map",scale:channel[0],
+          xChannelSelector:"R",yChannelSelector:"G",result:channel[1]
+        });
+        var values=[
+          "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",
+          "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0",
+          "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+        ][index];
+        var matrix=append(filter,"feColorMatrix",{in:displaced.getAttribute("result"),type:"matrix",values:values,result:"channel-"+index});
+        outputs.push(matrix.getAttribute("result"));
+      });
+      append(filter,"feBlend",{in:outputs[0],in2:outputs[1],mode:"screen",result:"red-green"});
+      append(filter,"feBlend",{in:"red-green",in2:outputs[2],mode:"screen",result:"refracted"});
+      var result={id:id};
+      cache.set(key,result);
+      return result;
+    }
+    function hasUnsafeAncestor(element) {
+      var current=element.parentElement;
+      while(current && current!==root) {
+        var style=window.getComputedStyle(current);
+        var opacity=parseFloat(style.opacity);
+        var mask=(style.maskImage && style.maskImage!=="none") ||
+          (style.webkitMaskImage && style.webkitMaskImage!=="none") ||
+          (style.mask && style.mask!=="none");
+        var clipped=style.clipPath && style.clipPath!=="none";
+        var filtered=style.filter && style.filter!=="none";
+        var willChange=/opacity|filter|mask|clip-path/i.test(style.willChange||"");
+        if ((Number.isFinite(opacity)&&opacity<.999)||mask||clipped||filtered||willChange) return true;
+        current=current.parentElement;
+      }
+      return false;
+    }
+    function activate(element) {
+      if (!element.isConnected || element.getAttribute("data-glass-near")!=="true" ||
+          element.getAttribute("data-glass-nested")==="true") return;
+      if (hasUnsafeAncestor(element)) {
+        element.setAttribute("data-glass-fallback","ancestor-boundary");
+        return;
+      }
+      var rect=element.getBoundingClientRect();
+      if (rect.width<8||rect.height<8) return;
+      var style=window.getComputedStyle(element);
+      var radius=parseFloat(style.borderTopLeftRadius)||Math.min(rect.width,rect.height)/2;
+      radius=Math.min(rect.width/2,rect.height/2,Math.max(0,radius));
+      var filter=getFilter(rect.width,rect.height,radius);
+      if (!filter) return;
+      element.style.setProperty("--glass-filter","url(#"+filter.id+") blur(17px) saturate(1.65)");
+      element.setAttribute("data-glass-live","true");
+      element.removeAttribute("data-glass-fallback");
+    }
+    function queue(element) {
+      if (!element) return;
+      pending.add(element);
+      if (frame) return;
+      frame=window.requestAnimationFrame(function () {
+        frame=0;
+        var batch=Array.from(pending);
+        pending.clear();
+        batch.forEach(activate);
+      });
     }
 
-    function rewriteCloneIds(clone, prefix) {
-      var nodes = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll("[id]")));
-      var ids = Object.create(null);
-      nodes.forEach(function (node, index) {
-        if (!node.id) return;
-        var oldId = node.id;
-        var newId = prefix + "-" + index + "-" + oldId;
-        ids[oldId] = newId;
-        node.id = newId;
-      });
-      nodes.forEach(function (node) {
-        Array.prototype.slice.call(node.attributes || []).forEach(function (attribute) {
-          var value = attribute.value;
-          value = value.replace(/url\(#([^)]+)\)/g, function (match, id) {
-            return "url(#" + (ids[id] || id) + ")";
-          });
-          if ((attribute.name === "href" || attribute.name === "xlink:href") && value.charAt(0) === "#") {
-            value = "#" + (ids[value.slice(1)] || value.slice(1));
-          }
-          node.setAttribute(attribute.name, value);
+    var liveSurfaces=Array.prototype.slice.call(document.querySelectorAll("[data-glass='clear']:not([data-glass-nested='true'])"));
+    if (!liveSurfaces.length) return;
+    if ("ResizeObserver" in window) {
+      var resizeObserver=new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.target.getAttribute("data-glass-near")==="true") queue(entry.target);
         });
       });
-      return clone;
+      liveSurfaces.forEach(function (element) { resizeObserver.observe(element); });
+    } else {
+      window.addEventListener("resize",function () {
+        liveSurfaces.forEach(function (element) { if(element.getAttribute("data-glass-near")==="true") queue(element); });
+      },{passive:true});
     }
-
-    function rebuildScene() {
-      var viewportWidth = Math.max(1, document.documentElement.clientWidth);
-      var viewportHeight = Math.max(1, window.innerHeight);
-      scene.replaceChildren();
-
-      var underlay = document.createElement("div");
-      underlay.className = "lg-refraction-underlay";
-      underlay.style.top = window.scrollY + "px";
-      underlay.style.left = window.scrollX + "px";
-      underlay.style.width = viewportWidth + "px";
-      underlay.style.height = viewportHeight + "px";
-      scene.appendChild(underlay);
-
-      var spacer = document.createElement("div");
-      spacer.setAttribute("aria-hidden", "true");
-      spacer.style.height = header.offsetHeight + "px";
-      spacer.style.width = "100%";
-      scene.appendChild(spacer);
-
-      var mainClone = rewriteCloneIds(main.cloneNode(true), "lg-main-copy");
-      mainClone.setAttribute("aria-hidden", "true");
-      mainClone.inert = true;
-      mainClone.querySelectorAll("[data-reveal]").forEach(function (element) {
-        element.setAttribute("data-reveal", "visible");
-      });
-      mainClone.querySelectorAll("input, textarea, select").forEach(function (element) {
-        if ("value" in element) element.value = "";
-        if ("checked" in element) element.checked = false;
-      });
-      scene.appendChild(mainClone);
-
-      if (footer) {
-        var footerClone = rewriteCloneIds(footer.cloneNode(true), "lg-footer-copy");
-        footerClone.setAttribute("aria-hidden", "true");
-        footerClone.inert = true;
-        scene.appendChild(footerClone);
-      }
-
-      scene.style.width = viewportWidth + "px";
-      scene.style.minHeight = Math.max(viewportHeight, document.documentElement.scrollHeight) + "px";
-      updateCoveredControls();
-    }
-
-    function updateCoveredControls() {
-      var rect = shell.getBoundingClientRect();
-      var controls = scene.querySelectorAll(".button, .filter-btn, .code-copy-btn");
-      controls.forEach(function (element) {
-        var box = element.getBoundingClientRect();
-        var overlaps = box.width > 0 && box.height > 0 &&
-          box.left < rect.right && box.right > rect.left &&
-          box.top < rect.bottom && box.bottom > rect.top;
-        element.style.visibility = overlaps ? "hidden" : "";
-      });
-    }
-
-    function updatePosition() {
-      var rect = shell.getBoundingClientRect();
-      var width = Math.max(1, document.documentElement.clientWidth);
-      var height = Math.max(1, window.innerHeight);
-      scene.style.top = (-window.scrollY) + "px";
-      scene.style.left = (-window.scrollX) + "px";
-      var top = Math.max(0, rect.top);
-      var right = Math.max(0, width - rect.right);
-      var bottom = Math.max(0, height - rect.bottom);
-      var left = Math.max(0, rect.left);
-      var radius = Math.min(rect.height / 2, rect.width / 2);
-      stage.style.clipPath = "inset(" + top + "px " + right + "px " + bottom + "px " + left + "px round " + radius + "px)";
-      updateCoveredControls();
-      updateDisplacementMap(rect, width, height);
-    }
-
-    function scheduleRebuild() {
-      if (rebuildQueued) return;
-      rebuildQueued = true;
-      window.requestAnimationFrame(function () {
-        rebuildQueued = false;
-        rebuildScene();
-        updatePosition();
-      });
-    }
-
-    rebuildScene();
-    updatePosition();
-    window.addEventListener("scroll", updatePosition, { passive: true });
-    window.addEventListener("resize", scheduleRebuild, { passive: true });
-
-    if ("ResizeObserver" in window) {
-      var resizeObserver = new ResizeObserver(scheduleRebuild);
-      resizeObserver.observe(shell);
-    }
-    if ("MutationObserver" in window) {
-      var mainObserver = new MutationObserver(scheduleRebuild);
-      mainObserver.observe(main, {
-        subtree: true,
-        childList: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: ["data-hidden", "data-reveal", "data-active", "aria-pressed"]
-      });
+    if ("IntersectionObserver" in window) {
+      var intersectionObserver=new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var element=entry.target;
+          if (entry.isIntersecting) {
+            element.setAttribute("data-glass-near","true");
+            queue(element);
+          } else {
+            element.setAttribute("data-glass-near","false");
+            element.removeAttribute("data-glass-live");
+            element.style.removeProperty("--glass-filter");
+          }
+        });
+      },{rootMargin:"160px 0px",threshold:0});
+      liveSurfaces.forEach(function (element) { intersectionObserver.observe(element); });
+    } else {
+      liveSurfaces.forEach(function (element) { element.setAttribute("data-glass-near","true"); queue(element); });
     }
   }
 
@@ -313,11 +382,8 @@
   applyTheme(readTheme());
 
   document.addEventListener("DOMContentLoaded", function () {
-    ensureRefractionFilter();
-
     var header = document.querySelector(".site-header");
-    var shell = document.querySelector(".header-inner");
-    initLiquidGlassRefraction(header, shell);
+    initLiquidGlass();
 
     // Scroll progress bar at top edge.
     var progressBar = document.createElement("div");
@@ -523,6 +589,9 @@
 
       applyFilter("all");
     }
+
+    initSpringIndicator(document.querySelector("[data-site-nav]"), "a", "a[aria-current='page']");
+    initSpringIndicator(document.querySelector(".filter-bar"), "[data-filter]", "[data-filter][aria-pressed='true']");
 
     // Subtle scroll reveal for showcase plates.
     var reveals = document.querySelectorAll("[data-reveal]");
