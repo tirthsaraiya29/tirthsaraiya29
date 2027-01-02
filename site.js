@@ -405,22 +405,7 @@
     window.addEventListener("scroll", updateScroll, { passive: true });
     window.addEventListener("resize", updateScroll, { passive: true });
 
-    // Pointer-reactive specular highlight on the floating Liquid Glass capsule.
-    if (shell && !reducedMotion && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
-      shell.addEventListener("pointermove", function (e) {
-        var rect = shell.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        var x = ((e.clientX - rect.left) / rect.width) * 100;
-        var y = ((e.clientY - rect.top) / rect.height) * 100;
-        shell.style.setProperty("--lg-x", x.toFixed(1) + "%");
-        shell.style.setProperty("--lg-y", y.toFixed(1) + "%");
-      });
-
-      shell.addEventListener("pointerleave", function () {
-        shell.style.setProperty("--lg-x", "18%");
-        shell.style.setProperty("--lg-y", "0%");
-      });
-    }
+    // Pointer-reactive highlights are handled by initLiquidGlass().
 
     // Theme toggle.
     var themeButton = document.querySelector("[data-theme-toggle]");
