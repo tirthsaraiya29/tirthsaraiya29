@@ -310,12 +310,6 @@
     transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   }
 
-  @supports (backdrop-filter: url(#lg-refract)) {
-    .header-inner {
-      backdrop-filter: url(#lg-refract) blur(2.5px) saturate(162%) contrast(1.05);
-    }
-  }
-
   .header-inner::before {
     content: "";
     position: absolute;
@@ -2339,5 +2333,74 @@
   .menu-toggle,
   .button {
     transition: none;
+  }
+}
+
+
+/* Refractive lens layer: site.js supplies a clipped, inert page scene and its
+   rounded-rectangle displacement map. CSS blur remains a restrained fallback. */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 62% at 22% 20%, var(--hero-wash-a), transparent 72%),
+    radial-gradient(46% 54% at 80% 12%, var(--hero-wash-b), transparent 72%);
+}
+
+.lg-refraction-stage {
+  position: fixed;
+  z-index: 89;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: inset(0 round 999px);
+  -webkit-clip-path: inset(0 round 999px);
+}
+
+.lg-refraction-scene {
+  position: absolute;
+  isolation: isolate;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lg-refraction-underlay {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 62% at 22% 20%, var(--hero-wash-a), transparent 72%),
+    radial-gradient(46% 54% at 80% 12%, var(--hero-wash-b), transparent 72%),
+    var(--bg);
+}
+
+.header-inner {
+  -webkit-backdrop-filter: blur(1.2px) saturate(178%);
+  backdrop-filter: blur(1.2px) saturate(178%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-refraction-stage {
+    display: none;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .header-inner {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
